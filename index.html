@@ -280,13 +280,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="bubble" id="bubble">Hover a row, I'll check it.</div>
 
     <div class="board">
-     <div class="board-h"><span>source ⇄ target · product master</span><span>● live</span></div>
+     <div class="board-h"><span>source ⇄ target · sample data</span><span>● live</span></div>
      <ul class="rows" id="rows">
-      <li data-res="ok"><span class="key">SKU-10482</span><span>price · 249.00</span><span class="chip ok">match</span></li>
-      <li data-res="diff"><span class="key">SKU-10483</span><span>unit · kg ≠ g</span><span class="chip diff">mismatch</span></li>
-      <li data-res="ok"><span class="key">SKU-10484</span><span>category · dairy</span><span class="chip ok">match</span></li>
-      <li data-res="miss"><span class="key">SKU-10485</span><span>not in target</span><span class="chip miss">missing</span></li>
-      <li data-res="ok"><span class="key">SKU-10486</span><span>100+ attributes</span><span class="chip ok">match</span></li>
+      <li data-res="ok"><span class="key">rec_001</span><span>amount · 120.50</span><span class="chip ok">match</span></li>
+      <li data-res="diff"><span class="key">rec_002</span><span>date · format differs</span><span class="chip diff">mismatch</span></li>
+      <li data-res="ok"><span class="key">rec_003</span><span>status · active</span><span class="chip ok">match</span></li>
+      <li data-res="miss"><span class="key">rec_004</span><span>not in target</span><span class="chip miss">missing</span></li>
+      <li data-res="ok"><span class="key">rec_005</span><span>all fields</span><span class="chip ok">match</span></li>
      </ul>
      <div class="board-f"><span id="checked">0 / 10M</span><span class="bar"><i id="barFill"></i></span><span>re-runs every load</span></div>
     </div>
@@ -456,7 +456,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){
   var rows=[].slice.call(document.querySelectorAll('#rows li')),bubble=document.getElementById('bubble'),
       fill=document.getElementById('barFill'),count=document.getElementById('checked'),mouth=document.getElementById('mouth');
   var label={ok:'match',diff:'mismatch',miss:'missing'};
-  var say={ok:'All fields match. Nice.',diff:'Unit differs: kg vs g. Flagged.',miss:'Not in target. Reported.'};
+  var say={ok:'All fields match. Nice.',diff:'Value differs. Flagged.',miss:'Not in target. Reported.'};
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,done=0,busy=false;
   function face(res){mouth.setAttribute('d',res==='ok'?'M56 136 Q 68 149 80 136':res==='miss'?'M58 142 Q 68 134 78 142':'M58 140 L 78 140');}
   function check(li){
