@@ -69,11 +69,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .status{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:var(--paper2);border:1px solid var(--line);padding:8px 14px;border-radius:999px;box-shadow:var(--shadow)}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-h1{margin:18px 0 0;font:600 clamp(42px,5.4vw,70px)/1.04 var(--display);color:var(--ink);letter-spacing:-.025em}
-h1 .hl{position:relative;display:inline-block;white-space:nowrap;font-style:italic;font-weight:600;color:var(--accent)}
-h1 .hl svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.26em;overflow:visible}
-h1 .hl path{fill:none;stroke:var(--accent);opacity:.5;stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:0}
-.intro{max-width:54ch;margin:26px 0 0;font-size:18px;line-height:1.65}
+h1{margin:14px 0 0;font:600 clamp(60px,8.6vw,122px)/.92 var(--display);color:var(--ink);letter-spacing:-.035em;text-shadow:0 20px 60px rgba(244,166,42,.12)}
+.role-line{margin:24px 0 0;font:600 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.role-line span{color:var(--muted);margin:0 6px}
+.tag-line{margin:22px 0 0;font:500 clamp(24px,2.6vw,34px)/1.2 var(--display);color:var(--soft)}
+.tag-line .hl{position:relative;display:inline-block;white-space:nowrap;font-style:italic;font-weight:600;color:var(--accent)}
+.tag-line .hl svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.26em;overflow:visible}
+.tag-line .hl path{fill:none;stroke:var(--accent);opacity:.5;stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:0}
+.intro{max-width:54ch;margin:18px 0 0;font-size:18px;line-height:1.65}
 .intro b{color:var(--ink);font-weight:600}
 .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
 .loc{margin-top:22px;font:500 13px var(--mono);color:var(--muted)}
@@ -198,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
   .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
   @keyframes rise{from{transform:translateY(18px);opacity:.01}to{transform:none;opacity:1}}
-  h1 .hl path{stroke-dashoffset:420;animation:draw 1s .6s ease forwards}
+  .tag-line .hl path{stroke-dashoffset:420;animation:draw 1s .6s ease forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
     .t1,.t2,.t3{animation:float 6s ease-in-out infinite}.t2{animation-delay:-2s}.t3{animation-delay:-4s}
   @keyframes float{50%{transform:translateY(-8px)}}
@@ -239,8 +242,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="hero-grid">
    <div>
     <div class="status rise"><i></i>Open to product-company roles</div>
-    <p class="hello rise">Hi, I'm <b>Yogish Murthy S</b> · Data Engineer</p>
-    <h1 class="rise d1">Ten million rows.<br><span class="hl">Zero guesswork.<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 100 4, 260 4, 396 12"/></svg></span></h1>
+    <p class="role-line rise">Data Engineer <span>·</span> Tredence Analytics</p>
+    <h1 class="rise d1">Yogish<br>Murthy S</h1>
+    <p class="tag-line rise d1">Ten million rows. <span class="hl">Zero guesswork.<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 100 4, 260 4, 396 12"/></svg></span></p>
     <p class="intro rise d2">I build <b>Spark pipelines</b> that move large datasets, then <b>prove every record made it across</b>. 5+ years, four industries, now at <b>Tredence</b>.</p>
     <div class="cta rise d3">
       <a class="btn primary" href="#case">Read the case study <span class="ar">→</span></a>
