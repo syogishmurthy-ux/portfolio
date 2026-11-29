@@ -84,10 +84,13 @@ h1 .hl path{fill:none;stroke:var(--accent);opacity:.5;stroke-width:7;stroke-line
 .portrait::before{content:"";position:absolute;inset:-28px;border-radius:220px 220px 36px 36px;background:radial-gradient(closest-side,rgba(244,166,42,.22),transparent);z-index:-1}
 .arch{position:relative;aspect-ratio:4/5;border-radius:200px 200px 28px 28px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(120% 80% at 50% 0%,#3a2a18,#1a1714 70%);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 8px rgba(244,166,42,.06)}
 .arch img{width:100%;height:100%;object-fit:cover;display:block}
-.mono-init{position:absolute;inset:0;display:grid;place-items:center;font:600 120px/1 var(--display);color:rgba(244,166,42,.85);font-style:italic}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.arch-cap{position:absolute;left:0;right:0;bottom:26px;text-align:center}
+.arch-cap .sig{font:italic 600 34px/1 var(--display);color:var(--ink)}
+.arch-cap span:last-child{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .tag{position:absolute;background:rgba(33,29,25,.92);backdrop-filter:blur(8px);border:1px solid var(--line2);color:var(--soft);font:500 13px var(--body);padding:10px 14px;border-radius:14px;box-shadow:var(--shadow);white-space:nowrap}
 .tag b{color:var(--accent);font:600 18px var(--display);margin-right:4px}
-.t1{left:-46px;bottom:70px}.t2{right:-34px;top:64px;font-family:var(--mono);font-size:12px}.t3{right:-10px;bottom:-14px;font-size:12px}
+.t1{left:-46px;bottom:110px}.t2{right:-34px;top:64px;font-family:var(--mono);font-size:12px}.t3{right:-10px;bottom:-14px;font-size:12px}
 .t2 i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:8px;vertical-align:1px}
 .hello{margin:22px 0 0;font:500 17px var(--body);color:var(--soft)}
 .hello b{color:var(--ink);font-weight:700}
@@ -97,9 +100,11 @@ h1 .hl path{fill:none;stroke:var(--accent);opacity:.5;stroke-width:7;stroke-line
 
 /* Stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
-.stat{background:linear-gradient(180deg,var(--paper2),var(--paper));border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
+.stat{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--paper2),var(--paper));border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
 .stat .n{font:600 clamp(28px,3.2vw,40px)/1 var(--display);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat .n em{font-style:normal;color:var(--accent)}
+.stat::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);border-radius:2px}
+.stat:hover{border-color:rgba(244,166,42,.35)}
 .stat .t{font-size:13.5px;color:var(--muted);margin-top:8px}
 
 /* Marquee */
@@ -236,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="status rise"><i></i>Open to product-company roles</div>
     <p class="hello rise">Hi, I'm <b>Yogish Murthy S</b> · Data Engineer</p>
     <h1 class="rise d1">Ten million rows.<br><span class="hl">Zero guesswork.<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 100 4, 260 4, 396 12"/></svg></span></h1>
-    <p class="intro rise d2">I'm a <b>Data Engineer at Tredence</b>. I build PySpark and Spark pipelines that move large datasets between platforms, then prove every record made it across. 5+ years in energy, telecom, healthcare and supply chain. One habit: check the data, not just the job status.</p>
+    <p class="intro rise d2">I build <b>Spark pipelines</b> that move large datasets, then <b>prove every record made it across</b>. 5+ years, four industries, now at <b>Tredence</b>.</p>
     <div class="cta rise d3">
       <a class="btn primary" href="#case">Read the case study <span class="ar">→</span></a>
       <a class="btn" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume <span class="ar">↓</span></a>
@@ -246,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
    <div class="scene rise d2">
     <figure class="portrait">
-     <div class="arch"><span class="mono-init" aria-hidden="true">YM</span><!-- PHOTO --></div>
+     <div class="arch"><svg class="art" viewBox="0 0 360 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4a62a" stop-opacity="0"/><stop offset=".5" stop-color="#ffc864"/><stop offset="1" stop-color="#f4a62a" stop-opacity=".2"/></linearGradient><radialGradient id="core"><stop offset="0" stop-color="#ffd08a"/><stop offset=".35" stop-color="#f4a62a" stop-opacity=".6"/><stop offset="1" stop-color="#f4a62a" stop-opacity="0"/></radialGradient></defs><g class="streams" fill="none" stroke="url(#st)" stroke-width="1.4"><path d="M-20 40 C 90 40, 120 268, 180 300 S 300 532, 380 532" stroke-opacity="0.15"/><path d="M-20 68 C 90 68, 120 272, 180 300 S 300 518, 380 518" stroke-opacity="0.20"/><path d="M-20 96 C 90 96, 120 276, 180 300 S 300 504, 380 504" stroke-opacity="0.25"/><path d="M-20 124 C 90 124, 120 280, 180 300 S 300 490, 380 490" stroke-opacity="0.30"/><path d="M-20 152 C 90 152, 120 284, 180 300 S 300 476, 380 476" stroke-opacity="0.15"/><path d="M-20 180 C 90 180, 120 288, 180 300 S 300 462, 380 462" stroke-opacity="0.20"/><path d="M-20 208 C 90 208, 120 292, 180 300 S 300 448, 380 448" stroke-opacity="0.25"/><path d="M-20 236 C 90 236, 120 296, 180 300 S 300 434, 380 434" stroke-opacity="0.30"/><path d="M-20 264 C 90 264, 120 300, 180 300 S 300 420, 380 420" stroke-opacity="0.15"/><path d="M-20 292 C 90 292, 120 304, 180 300 S 300 406, 380 406" stroke-opacity="0.20"/><path d="M-20 320 C 90 320, 120 308, 180 300 S 300 392, 380 392" stroke-opacity="0.25"/><path d="M-20 348 C 90 348, 120 312, 180 300 S 300 378, 380 378" stroke-opacity="0.30"/><path d="M-20 376 C 90 376, 120 316, 180 300 S 300 364, 380 364" stroke-opacity="0.15"/><path d="M-20 404 C 90 404, 120 320, 180 300 S 300 350, 380 350" stroke-opacity="0.20"/><path d="M-20 432 C 90 432, 120 324, 180 300 S 300 336, 380 336" stroke-opacity="0.25"/><path d="M-20 460 C 90 460, 120 328, 180 300 S 300 322, 380 322" stroke-opacity="0.30"/></g><circle cx="180" cy="300" r="70" fill="url(#core)" opacity=".55"/><circle cx="180" cy="300" r="5" fill="#fff4dc"/><g fill="#ffc864"><circle class="pk p1" r="2.6"><animateMotion dur="4s" repeatCount="indefinite" path="M-20 96 C 90 96, 120 284, 180 300 S 300 476, 380 476"/></circle><circle class="pk" r="2.6"><animateMotion dur="5s" begin="-2s" repeatCount="indefinite" path="M-20 236 C 90 236, 120 296, 180 300 S 300 406, 380 406"/></circle><circle class="pk" r="2.6"><animateMotion dur="4.5s" begin="-1s" repeatCount="indefinite" path="M-20 404 C 90 404, 120 324, 180 300 S 300 322, 380 322"/></circle></g></svg><div class="arch-cap"><span>many sources · one truth</span></div><!-- PHOTO --></div>
      <figcaption class="tag t1"><b>5+ yrs</b> building pipelines</figcaption>
      <div class="tag t2"><i></i>PySpark · Databricks</div>
      <div class="tag t3">Bengaluru, India</div>
