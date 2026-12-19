@@ -33,5 +33,5 @@ if ('IntersectionObserver' in window) {
     if (!entry.isIntersecting) return;
     links.forEach((link) => link.classList.toggle('on', link.getAttribute('href') === '#' + entry.target.id));
   }), { rootMargin: '-40% 0px -55% 0px' });
-  ['work', 'do', 'skills', 'experience'].forEach((id) => spy.observe(document.getElementById(id)));
+  ['do', 'work', 'experience', 'projects', 'skills', 'contact'].forEach((id) => spy.observe(document.getElementById(id)));
 }
