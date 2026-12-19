@@ -3,435 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Yogish Murthy S, Data Engineer. Data migration, reconciliation and pipelines on PySpark, Databricks, Snowflake and Azure.">
+<title>Yogish Murthy S, Data Engineer</title>
+<meta name="description" content="Yogish Murthy S, data engineer at Tredence in Bengaluru. Large data migrations and field-by-field reconciliation with PySpark and Databricks.">
 <link rel="canonical" href="https://yogishmurthy.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yogishmurthy.vercel.app/">
-<meta property="og:title" content="Yogish Murthy S · Data Engineer">
-<meta property="og:description" content="Ten million rows. Zero guesswork. PySpark, Databricks, Snowflake and Azure pipelines, migrations and reconciliation.">
+<meta property="og:title" content="Yogish Murthy S, Data Engineer">
+<meta property="og:description" content="I move large datasets to new platforms, then check that every field arrived intact.">
 <meta property="og:image" content="https://yogishmurthy.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12100e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1714'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff' text-anchor='middle'%3EYM%3C/text%3E%3Ccircle cx='50' cy='14' r='6' fill='%23f4a62a'/%3E%3C/svg%3E">
-<title>Yogish Murthy S · Data Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<style>
-/* Tokens: cool paper, deep navy ink, cobalt for emphasis, mint for "matched" */
-:root{
-  --bg:#12100e; --paper:#1a1714; --paper2:#211d19; --ink:#f4ece1; --soft:#cbbfae; --muted:#8f8373; --line:#2a241e; --line2:#3a322a;
-  --accent:#f4a62a; --accent-2:#ffc864; --accent-soft:rgba(244,166,42,.12);
-  --mint:#86c9a8; --mint-soft:rgba(134,201,168,.14); --amber-soft:rgba(244,166,42,.14); --red-soft:rgba(232,120,100,.14);
-  --display:"Fraunces",Georgia,"Times New Roman",serif;
-  --body:Manrope,"Segoe UI",system-ui,-apple-system,sans-serif;
-  --mono:"JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace;
-  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -20px rgba(0,0,0,.75);
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--soft);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--ink)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-::selection{background:var(--accent);color:#1b1206}
-.wrap{max-width:1140px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
-
-/* Nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(18,16,14,.8);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2a241e,#1a1714);border:1px solid var(--line2);color:#fff;font:800 16px/1 var(--display);letter-spacing:.02em}
-.logo::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
-.brand b{display:block;font:700 17px/1.1 var(--display);color:var(--ink)}
-.brand small{display:block;font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.links{display:flex;align-items:center;gap:6px;font-size:14px}
-.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radius:10px}
-.links a:hover{background:var(--paper2);color:var(--ink)}
-.links a.cta-sm{background:var(--accent);color:#1b1206;font-weight:600;padding:9px 16px;margin-left:6px}
-.links a.cta-sm:hover{background:#ffb84a}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--body);padding:13px 20px;border-radius:14px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:#1b1206;border-color:var(--accent);box-shadow:0 10px 30px -12px rgba(244,166,42,.55)}
-.btn.primary:hover{background:#ffbb47;border-color:#ffbb47}
-.btn .ar{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.14);font-size:13px}
-.btn:not(.primary) .ar{background:var(--accent-soft);color:var(--accent)}
-
-/* Hero */
-.hero{position:relative;padding-block:64px 0;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,240,220,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,240,220,.03) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(70% 60% at 70% 35%,#000,transparent 75%);mask-image:radial-gradient(70% 60% at 70% 35%,#000,transparent 75%)}
-.hero::after{content:"";position:absolute;z-index:-1;right:-10%;top:-20%;width:60%;height:80%;background:radial-gradient(closest-side,rgba(244,166,42,.12),transparent);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
-.status{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:var(--paper2);border:1px solid var(--line);padding:8px 14px;border-radius:999px;box-shadow:var(--shadow)}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-h1{margin:14px 0 0;font:600 clamp(60px,8.6vw,122px)/.92 var(--display);color:var(--ink);letter-spacing:-.035em;text-shadow:0 20px 60px rgba(244,166,42,.12)}
-.role-line{margin:24px 0 0;font:600 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.role-line span{color:var(--muted);margin:0 6px}
-.tag-line{margin:22px 0 0;font:500 clamp(24px,2.6vw,34px)/1.2 var(--display);color:var(--soft)}
-.tag-line .hl{position:relative;display:inline-block;white-space:nowrap;font-style:italic;font-weight:600;color:var(--accent)}
-.tag-line .hl svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.26em;overflow:visible}
-.tag-line .hl path{fill:none;stroke:var(--accent);opacity:.5;stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:0}
-.intro{max-width:54ch;margin:18px 0 0;font-size:18px;line-height:1.65}
-.intro b{color:var(--ink);font-weight:600}
-.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
-.loc{margin-top:22px;font:500 13px var(--mono);color:var(--muted)}
-
-/* Hero portrait */
-.scene{position:relative;display:grid;place-items:center;min-height:500px}
-.portrait{position:relative;margin:0;width:min(100%,360px)}
-.portrait::before{content:"";position:absolute;inset:-28px;border-radius:220px 220px 36px 36px;background:radial-gradient(closest-side,rgba(244,166,42,.22),transparent);z-index:-1}
-.arch{position:relative;aspect-ratio:4/5;border-radius:200px 200px 28px 28px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(120% 80% at 50% 0%,#3a2a18,#1a1714 70%);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 8px rgba(244,166,42,.06)}
-.arch img{width:100%;height:100%;object-fit:cover;display:block}
-.art{position:absolute;inset:0;width:100%;height:100%}
-.arch-cap{position:absolute;left:0;right:0;bottom:26px;text-align:center}
-.arch-cap .sig{font:italic 600 34px/1 var(--display);color:var(--ink)}
-.arch-cap span:last-child{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.tag{position:absolute;background:rgba(33,29,25,.92);backdrop-filter:blur(8px);border:1px solid var(--line2);color:var(--soft);font:500 13px var(--body);padding:10px 14px;border-radius:14px;box-shadow:var(--shadow);white-space:nowrap}
-.tag b{color:var(--accent);font:600 18px var(--display);margin-right:4px}
-.t1{left:-46px;bottom:110px}.t2{right:-34px;top:64px;font-family:var(--mono);font-size:12px}.t3{right:-10px;bottom:-14px;font-size:12px}
-.t2 i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:8px;vertical-align:1px}
-.hello{margin:22px 0 0;font:500 17px var(--body);color:var(--soft)}
-.hello b{color:var(--ink);font-weight:700}
-.bubble{position:absolute;left:200px;top:40px;z-index:3;background:var(--paper2);border:1px solid var(--line2);color:var(--ink);font:500 12.5px var(--mono);padding:9px 13px;border-radius:14px 14px 14px 4px;box-shadow:var(--shadow);white-space:nowrap}
-.hint{position:absolute;right:0;bottom:-4px;font:500 12px var(--mono);color:var(--muted)}
-.h-touch{display:none}@media (hover:none){.h-fine{display:none}.h-touch{display:inline}}
-
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
-.stat{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--paper2),var(--paper));border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow)}
-.stat .n{font:600 clamp(28px,3.2vw,40px)/1 var(--display);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat .n em{font-style:normal;color:var(--accent)}
-.stat::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);border-radius:2px}
-.stat:hover{border-color:rgba(244,166,42,.35)}
-.stat .t{font-size:13.5px;color:var(--muted);margin-top:8px}
-
-/* Marquee */
-.strip{margin-top:56px;border-block:1px solid var(--line);background:var(--paper);overflow:hidden}
-.track{display:flex;width:max-content}
-.track span{display:inline-flex;align-items:center;gap:12px;padding:18px 26px;font:600 17px var(--display);color:var(--soft);white-space:nowrap}
-.track span::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
-.track span:nth-child(3n+2)::before{background:var(--mint)}
-.track span:nth-child(3n)::before{background:#cbbfae}
-
-/* Sections */
-section{padding-block:96px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
-h2{font:600 clamp(36px,5vw,58px)/1.06 var(--display);color:var(--ink);margin:14px 0 0;letter-spacing:-.02em}
-h2 .u{font-style:italic;color:var(--accent);font-weight:600}
-.lede{margin:16px 0 0;max-width:62ch;font-size:17px}
-
-/* Cards */
-.card{background:linear-gradient(180deg,var(--paper2),var(--paper));border:1px solid var(--line);border-radius:22px;padding:28px;min-width:0;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:rgba(244,166,42,.35);box-shadow:0 30px 60px -28px rgba(0,0,0,.9),0 0 0 1px rgba(244,166,42,.06)}
-.card .k{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.card h3{margin:12px 0 8px;font:600 28px/1.1 var(--display);color:var(--ink);letter-spacing:-.02em}
-.card p{margin:0;font-size:15.5px}
-
-/* Case study */
-.case{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
-.card.wide{grid-column:1/-1;background:radial-gradient(120% 140% at 0% 0%,rgba(244,166,42,.18),transparent 55%),linear-gradient(180deg,#221d18,#191612);border-color:rgba(244,166,42,.3);color:#d9ccba}
-.card.wide .k{color:#ffd08a}
-.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
-.steps li{position:relative;padding-left:46px;font-size:15px;counter-increment:s}
-.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-2px;width:32px;height:28px;border-radius:9px;background:var(--accent-soft);color:#ffd08a;font:600 12px/28px var(--mono);text-align:center}
-.steps b{color:var(--ink);font-weight:600}
-.big{display:flex;flex-wrap:wrap;gap:24px 56px;margin-top:10px}
-.big .n{font:600 clamp(38px,5vw,60px)/1 var(--display);color:#fff;letter-spacing:-.02em}
-.big .n em{font-style:normal;color:#86c9a8}
-.big .t{font-size:14px;color:#a89a87;margin-top:6px}
-.stack{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.stack span{font:500 12px var(--mono);padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.08);color:#efe3d2}
-.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-
-/* Timeline */
-.timeline{margin-top:44px;display:grid;gap:16px}
-.job .card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:30px}
-.job .when{font:600 12px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-.job .when b{display:inline-block;margin-right:8px;padding:3px 8px;border-radius:7px;background:var(--mint-soft);color:#86c9a8;font-weight:600}
-.job h3{margin:10px 0 4px}
-.job .role{font-size:14px;color:var(--muted)}
-.job .pill{display:inline-block;margin-top:14px;font:600 12px var(--mono);color:#ffd08a;background:var(--accent-soft);padding:6px 11px;border-radius:9px}
-.job ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.job li{position:relative;padding-left:22px;font-size:15px}
-.job li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
-.job li b{color:var(--ink);font-weight:600}
-
-/* Tools */
-.wall{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.row h3{margin:0 0 14px;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:14px;padding:8px 14px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--soft)}
-.chips span.hot{border-color:rgba(244,166,42,.45);background:var(--accent-soft);color:#ffe2b0;font-weight:600}
-.chips span.next{border-style:dashed;border-color:var(--line2);background:transparent}
-.side{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.tags{margin-top:14px;font:500 12px var(--mono);color:var(--accent)}
-
-/* About */
-.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.about-body p{margin:0 0 18px;font-size:18px;line-height:1.75}
-.about-body b{color:var(--ink);font-weight:600}
-
-/* Contact */
-.contact .panel{background:radial-gradient(90% 120% at 100% 0%,rgba(244,166,42,.14),transparent 60%),linear-gradient(180deg,#201b16,#171411);border:1px solid var(--line2);border-radius:30px;padding:clamp(32px,6vw,72px);color:#d9ccba;position:relative;overflow:hidden}
-.contact .panel::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(244,166,42,.35),transparent 70%);pointer-events:none}
-.contact h2{color:#fff}
-.contact .eyebrow{color:#ffd08a}.contact .eyebrow::before{background:#ffd08a}
-.contact .lede{color:#d9ccba}
-.mailrow{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
-.addr{font:500 15px var(--mono);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:13px 18px;user-select:all;word-break:break-all}
-.contact .btn{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff}
-.contact .btn:hover{border-color:#fff}
-.contact .btn.primary{background:var(--accent);color:#1b1206;border-color:var(--accent)}
-.contact .btn .ar{background:rgba(255,255,255,.14);color:inherit}
-#copyMsg{margin-top:12px;font-size:14px;color:#a89a87;min-height:1.5em}
-.quote{margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
-.quote blockquote{margin:0;font:700 clamp(22px,3vw,30px)/1.25 var(--display);color:#fff}
-.quote cite{font-style:normal;font-size:14px;color:#a89a87}
-footer{padding-block:34px;font-size:13px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-/* Motion: entrance and ambient motion only when allowed; content visible at rest */
-@media (prefers-reduced-motion:no-preference){
-  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
-  @keyframes rise{from{transform:translateY(18px);opacity:.01}to{transform:none;opacity:1}}
-  .tag-line .hl path{stroke-dashoffset:420;animation:draw 1s .6s ease forwards}
-  @keyframes draw{to{stroke-dashoffset:0}}
-    .t1,.t2,.t3{animation:float 6s ease-in-out infinite}.t2{animation-delay:-2s}.t3{animation-delay:-4s}
-  @keyframes float{50%{transform:translateY(-8px)}}
-  .track{animation:slide 38s linear infinite}
-  .strip:hover .track{animation-play-state:paused}
-  @keyframes slide{to{transform:translateX(-50%)}}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status i{animation:none}}
-
-@media (max-width:900px){
-  .links a:not(.cta-sm){display:none}
-  .hero{padding-top:36px}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
-  .scene{min-height:0;padding:10px 40px 20px}
-  .portrait{width:min(100%,280px)}
-  .t1{left:-30px}.t2{right:-28px}
-  .bubble{left:170px;top:30px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  section{padding-block:68px}
-  .case,.wall,.side,.about{grid-template-columns:minmax(0,1fr)}
-  .about{gap:16px}
-  .job .card{grid-template-columns:minmax(0,1fr);gap:16px}
-  .card{padding:22px}
-  .brand small{display:none}
-}
-
-</style>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffe24a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%231b1f3b' text-anchor='middle'%3EYM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav><div class="wrap">
-  <a class="brand" href="#top" aria-label="Back to top"><span class="logo">YM</span><span><b>Yogish Murthy S</b><small>Data Engineer</small></span></a>
-  <div class="links"><a href="#case">Case study</a><a href="#experience">Experience</a><a href="#tools">Tools</a><a href="#about">About</a><a class="cta-sm" href="#contact">Say hello</a></div>
-</div></nav>
+<nav class="nav wrap" aria-label="Main">
+  <a class="nav-name" href="#main">Yogish Murthy S</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-<header class="hero" id="top">
- <div class="wrap">
-  <div class="hero-grid">
-   <div>
-    <div class="status rise"><i></i>Open to product-company roles</div>
-    <p class="role-line rise">Data Engineer <span>·</span> Tredence Analytics</p>
-    <h1 class="rise d1">Yogish<br>Murthy S</h1>
-    <p class="tag-line rise d1">Ten million rows. <span class="hl">Zero guesswork.<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 100 4, 260 4, 396 12"/></svg></span></p>
-    <p class="intro rise d2">I build <b>Spark pipelines</b> that move large datasets, then <b>prove every record made it across</b>. 5+ years, four industries, now at <b>Tredence</b>.</p>
-    <div class="cta rise d3">
-      <a class="btn primary" href="#case">Read the case study <span class="ar">→</span></a>
-      <a class="btn" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume <span class="ar">↓</span></a>
+<main id="main">
+  <header class="hero">
+    <div class="wrap">
+      <h1>Yogish <span>Murthy S</span></h1>
+      <div class="hero-row">
+        <p class="lead">Data engineer at Tredence, Bengaluru. I move large datasets to new platforms, then check that every field arrived intact.</p>
+        <div class="hero-side">
+          <div class="actions">
+            <a class="btn fill" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
+            <button class="btn" type="button" data-open-chat>Ask about my work</button>
+          </div>
+          <p class="note">Open to data engineer roles at product companies.</p>
+        </div>
+      </div>
     </div>
-    <div class="loc rise d4">PySpark · Databricks · Snowflake · Azure · GCP</div>
-   </div>
-
-   <div class="scene rise d2">
-    <figure class="portrait">
-     <div class="arch"><svg class="art" viewBox="0 0 360 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4a62a" stop-opacity="0"/><stop offset=".5" stop-color="#ffc864"/><stop offset="1" stop-color="#f4a62a" stop-opacity=".2"/></linearGradient><radialGradient id="core"><stop offset="0" stop-color="#ffd08a"/><stop offset=".35" stop-color="#f4a62a" stop-opacity=".6"/><stop offset="1" stop-color="#f4a62a" stop-opacity="0"/></radialGradient></defs><g class="streams" fill="none" stroke="url(#st)" stroke-width="1.4"><path d="M-20 40 C 90 40, 120 268, 180 300 S 300 532, 380 532" stroke-opacity="0.15"/><path d="M-20 68 C 90 68, 120 272, 180 300 S 300 518, 380 518" stroke-opacity="0.20"/><path d="M-20 96 C 90 96, 120 276, 180 300 S 300 504, 380 504" stroke-opacity="0.25"/><path d="M-20 124 C 90 124, 120 280, 180 300 S 300 490, 380 490" stroke-opacity="0.30"/><path d="M-20 152 C 90 152, 120 284, 180 300 S 300 476, 380 476" stroke-opacity="0.15"/><path d="M-20 180 C 90 180, 120 288, 180 300 S 300 462, 380 462" stroke-opacity="0.20"/><path d="M-20 208 C 90 208, 120 292, 180 300 S 300 448, 380 448" stroke-opacity="0.25"/><path d="M-20 236 C 90 236, 120 296, 180 300 S 300 434, 380 434" stroke-opacity="0.30"/><path d="M-20 264 C 90 264, 120 300, 180 300 S 300 420, 380 420" stroke-opacity="0.15"/><path d="M-20 292 C 90 292, 120 304, 180 300 S 300 406, 380 406" stroke-opacity="0.20"/><path d="M-20 320 C 90 320, 120 308, 180 300 S 300 392, 380 392" stroke-opacity="0.25"/><path d="M-20 348 C 90 348, 120 312, 180 300 S 300 378, 380 378" stroke-opacity="0.30"/><path d="M-20 376 C 90 376, 120 316, 180 300 S 300 364, 380 364" stroke-opacity="0.15"/><path d="M-20 404 C 90 404, 120 320, 180 300 S 300 350, 380 350" stroke-opacity="0.20"/><path d="M-20 432 C 90 432, 120 324, 180 300 S 300 336, 380 336" stroke-opacity="0.25"/><path d="M-20 460 C 90 460, 120 328, 180 300 S 300 322, 380 322" stroke-opacity="0.30"/></g><circle cx="180" cy="300" r="70" fill="url(#core)" opacity=".55"/><circle cx="180" cy="300" r="5" fill="#fff4dc"/><g fill="#ffc864"><circle class="pk p1" r="2.6"><animateMotion dur="4s" repeatCount="indefinite" path="M-20 96 C 90 96, 120 284, 180 300 S 300 476, 380 476"/></circle><circle class="pk" r="2.6"><animateMotion dur="5s" begin="-2s" repeatCount="indefinite" path="M-20 236 C 90 236, 120 296, 180 300 S 300 406, 380 406"/></circle><circle class="pk" r="2.6"><animateMotion dur="4.5s" begin="-1s" repeatCount="indefinite" path="M-20 404 C 90 404, 120 324, 180 300 S 300 322, 380 322"/></circle></g></svg><div class="arch-cap"><span>many sources · one truth</span></div><!-- PHOTO --></div>
-     <figcaption class="tag t1"><b>5+ yrs</b> building pipelines</figcaption>
-     <div class="tag t2"><i></i>PySpark · Databricks</div>
-     <div class="tag t3">Bengaluru, India</div>
+    <figure class="sheet">
+      <canvas id="sheet" role="img" aria-label="A dense grid of short bars, like a printed table. A few cells are marked with yellow highlighter."></canvas>
+      <figcaption class="wrap">Each row is a record, each column an attribute. The row count matches. The yellow cells don't. <span>Illustration, not client data.</span></figcaption>
     </figure>
-   </div>
-  </div>
+  </header>
 
-  <div class="stats">
-   <div class="stat rise"><div class="n"><span data-count="10" data-prefix="~" data-suffix="M">~10M</span></div><div class="t">records reconciled</div></div>
-   <div class="stat rise d1"><div class="n"><span data-count="100" data-suffix="+">100+</span></div><div class="t">attributes checked per record</div></div>
-   <div class="stat rise d2"><div class="n" style="white-space:nowrap">Days <em>→</em> hrs</div><div class="t">validation time</div></div>
-   <div class="stat rise d3"><div class="n"><span data-count="5" data-prefix="~" data-suffix="M">~5M</span></div><div class="t">billing records a day, telecom</div></div>
-  </div>
- </div>
-
- <div class="strip" aria-label="Tools I use"><div class="track">
-  <span>PySpark</span><span>Databricks</span><span>Delta Lake</span><span>Snowflake</span><span>Microsoft Azure</span><span>Apache Airflow</span><span>SQL</span><span>Python</span><span>Google Cloud</span><span>BigQuery</span><span>Dataflow</span><span>MongoDB</span>
-  <span aria-hidden="true">PySpark</span><span aria-hidden="true">Databricks</span><span aria-hidden="true">Delta Lake</span><span aria-hidden="true">Snowflake</span><span aria-hidden="true">Microsoft Azure</span><span aria-hidden="true">Apache Airflow</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Python</span><span aria-hidden="true">Google Cloud</span><span aria-hidden="true">BigQuery</span><span aria-hidden="true">Dataflow</span><span aria-hidden="true">MongoDB</span>
- </div></div>
-</header>
-
-<main>
-<section id="case"><div class="wrap">
-  <div class="eyebrow">Case study · Tredence · 2026</div>
-  <h2>Retiring a legacy store <span class="u">without guessing.</span></h2>
-  <p class="lede">A supply-chain business is moving its product master data from a legacy MongoDB store to a new data platform. I'm one of two engineers on it. The old store can only be switched off once the business trusts the new one.</p>
-  <div class="case">
-    <div class="card">
-      <div class="k">The problem</div>
-      <h3>Counts lie</h3>
-      <p>~10M product-attribute records with 100+ attributes. Matching row counts says nothing about whether a price, a unit or a category came across correctly. Manual checks took days.</p>
-      <div class="mini"><span class="chip ok">matched</span><span class="chip diff">mismatched</span><span class="chip miss">missing</span><span class="chip run">duplicated</span></div>
+  <section id="work" class="wrap">
+    <div class="head">
+      <h2>Retiring a legacy product database</h2>
+      <p class="lead">A supply chain business is moving its product master data off MongoDB. The old store can't be switched off until people trust the new one. I'm one of two engineers on it.</p>
     </div>
-    <div class="card">
-      <div class="k">The approach</div>
-      <h3>Check every field</h3>
-      <ol class="steps">
-        <li><b>Agree first.</b> Requirement documents and stakeholder sign-off before the build, so "correct" is defined up front.</li>
-        <li><b>Join on the key.</b> Source and target joined on the business key in PySpark on Databricks.</li>
-        <li><b>Compare field by field.</b> Every attribute compared; each record labelled matched, mismatched, missing or duplicated.</li>
-        <li><b>Re-run on every load.</b> Checks run automatically, so the report is always current.</li>
+
+    <figure class="flow">
+      <div class="flow-sources">
+        <div class="node"><b>MongoDB</b><span>Legacy store</span></div>
+        <div class="node"><b>New platform</b><span>Migration target</span></div>
+      </div>
+      <i class="pipe merge" aria-hidden="true"></i>
+      <div class="node"><b>Join on business key</b><span>PySpark on Databricks</span></div>
+      <i class="pipe" aria-hidden="true"></i>
+      <div class="node"><b>Compare every field</b><span>100+ attributes per record</span></div>
+      <i class="pipe" aria-hidden="true"></i>
+      <div class="node out"><b>Mismatch report</b>
+        <ul><li>Matched</li><li class="hl">Mismatched</li><li class="hl">Missing</li><li class="hl">Duplicated</li></ul>
+      </div>
+      <figcaption>How each load is checked</figcaption>
+    </figure>
+
+    <div class="story">
+      <div>
+        <h3>Why row counts weren't enough</h3>
+        <p>Ten million rows on both sides says nothing about whether a price, a unit or a category came across correctly. Checking by hand took days, and only covered samples.</p>
+      </div>
+      <div>
+        <h3>What I did</h3>
+        <p>First I wrote down what "correct" means and got stakeholders to sign it off. Then I built the checks in PySpark, so every attribute is compared and every record gets a label. They run again on every load.</p>
+      </div>
+      <div>
+        <h3>What changed</h3>
+        <p>Validating about 10 million records now takes <mark>hours instead of days</mark>. Sign-off rests on a report anyone can read, not on spot checks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="band">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li>
+          <p class="when">Feb 2026 to now</p>
+          <div><h3>Tredence</h3><p class="role">Associate Manager, data engineering</p></div>
+          <p>Product master data migration for a supply chain client, described above.</p>
+        </li>
+        <li>
+          <p class="when">Jan 2021 to Jan 2026</p>
+          <div><h3>YDI</h3><p class="role">Python developer, then data engineer, then senior data engineer</p></div>
+          <dl>
+            <div><dt>Healthcare, 2024 to 2026</dt><dd>Layered SQL in Snowflake on Azure, with masking and role-based access for sensitive fields.</dd></div>
+            <div><dt>Telecom, 2023 to 2024</dt><dd>Spark pipelines bringing billing data into Azure, scheduled with Airflow.</dd></div>
+            <div><dt>Energy, 2021 to 2023</dt><dd>Python APIs and Pandas automation for logistics data.</dd></div>
+          </dl>
+        </li>
+        <li>
+          <p class="when">2017 to 2021</p>
+          <div><h3>Anna University</h3><p class="role">B.E. Electronics and Communication Engineering</p></div>
+          <p>First class.</p>
+        </li>
       </ol>
     </div>
-    <div class="card wide">
-      <div class="k">The result</div>
-      <div class="big">
-        <div><div class="n">~10M</div><div class="t">records validated</div></div>
-        <div><div class="n">100+</div><div class="t">attributes per record</div></div>
-        <div><div class="n">Days <em>→</em> hours</div><div class="t">validation time</div></div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article>
+        <h3>RetailPulse</h3>
+        <p class="status"><mark>In progress</mark></p>
+        <p>A retail lakehouse I'm using to learn a full platform end to end: simulated sales, shipment and product feeds, loaded into Databricks and shaped into tables a store team could use. The data is deliberately messy, with duplicates, late events and broken rows.</p>
+        <p><a href="https://github.com/syogishmurthy-ux/retailpulse-lakehouse" target="_blank" rel="noopener">See RetailPulse on GitHub</a></p>
+      </article>
+      <article>
+        <h3>Jarvis</h3>
+        <p class="status">Dec 2025 to Jan 2026</p>
+        <p>A hands-free voice assistant for my phone. It answers questions and runs scheduled tasks by voice. Built with Python and the ChatGPT API.</p>
+      </article>
+    </div>
+    <dl class="tools">
+      <div><dt>Use most</dt><dd>Python, SQL, PySpark, Databricks</dd></div>
+      <div><dt>Have worked with</dt><dd>Spark, Pandas, Snowflake, Azure, MongoDB, Airflow, REST APIs</dd></div>
+      <div><dt>Learning now</dt><dd>Google Cloud: BigQuery, Dataflow, Cloud Storage</dd></div>
+    </dl>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Hiring a data engineer?</h2>
+      <p class="lead">I'm looking for work on large-scale data platforms at a product company. Email is the fastest way to reach me.</p>
+      <a class="mail" id="email" href="mailto:syogishmurthy@gmail.com">syogishmurthy@gmail.com</a>
+      <div class="actions">
+        <button class="btn" type="button" id="copy">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/yogishmurthy/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/syogishmurthy-ux" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
       </div>
-      <p style="margin-top:18px;color:#d9ccba">Sign-off now rests on a mismatch report, not on spot checks.</p>
-      <div class="stack"><span>PySpark</span><span>Databricks</span><span>SQL</span><span>MongoDB</span></div>
+      <p class="note" id="copied" role="status"></p>
     </div>
-  </div>
-</div></section>
-
-<section id="experience" style="background:#0f0d0b;border-block:1px solid var(--line)"><div class="wrap">
-  <div class="eyebrow">Experience</div>
-  <h2>Four industries, <span class="u">one habit.</span></h2>
-  <div class="timeline">
-
-    <div class="job"><div class="card">
-      <div><div class="when"><b>Now</b>Feb 2026 – Present</div><h3>Supply chain migration</h3><div class="role">Associate Manager · Tredence</div><div class="pill">~10M records · days → hours</div></div>
-      <ul>
-        <li>Migrating product master data from a legacy MongoDB store to a new data platform, as one of two engineers.</li>
-        <li>PySpark reconciliation in Databricks comparing <b>100+ attributes</b> field by field across <b>~10M records</b>.</li>
-        <li>Cut validation from <b>days of manual checks to hours</b>; checks re-run on every load.</li>
-        <li>Wrote requirement documents and got stakeholder sign-off before the build.</li>
-      </ul>
-    </div></div>
-
-    <div class="job"><div class="card">
-      <div><div class="when">2024 – Jan 2026</div><h3>Healthcare data</h3><div class="role">Senior Data Engineer · YDI, for a healthcare client</div><div class="pill">20+ tables · 0 exposure incidents</div></div>
-      <ul>
-        <li>Transformed sensitive healthcare customer data across <b>20+ Snowflake tables</b> on Azure, in layered SQL from raw to cleansed to curated.</li>
-        <li>Protected confidential fields with masking and role-based access, with <b>zero data-exposure incidents</b>.</li>
-      </ul>
-    </div></div>
-
-    <div class="job"><div class="card">
-      <div><div class="when">2023 – 2024</div><h3>Telecom billing</h3><div class="role">Data Engineer · YDI, for a telecom client</div><div class="pill">~5M records/day · ~99% on time</div></div>
-      <ul>
-        <li>Spark pipelines ingesting <b>~5M billing records a day</b> from 5 source systems into Azure.</li>
-        <li>Airflow orchestration with retries, SLA alerts and failure notifications, keeping <b>~99% of daily runs on time</b>.</li>
-        <li>Designed the storage layer and data model so reporting teams could query billing data reliably.</li>
-      </ul>
-    </div></div>
-
-    <div class="job"><div class="card">
-      <div><div class="when">Jan 2021 – Apr 2023</div><h3>Energy &amp; logistics</h3><div class="role">Python Developer · YDI, for a global energy client</div><div class="pill">3–4 teams · ~1 day/week saved</div></div>
-      <ul>
-        <li>Python APIs serving global logistics data to <b>3–4 downstream teams</b>.</li>
-        <li>Pandas automation that replaced <b>about a day of manual data prep every week</b>.</li>
-        <li>Reusable transform steps, so new data feeds plugged in without rewriting the API layer.</li>
-      </ul>
-    </div></div>
-
-  </div>
-</div></section>
-
-<section id="tools"><div class="wrap">
-  <div class="eyebrow">Tools</div>
-  <h2>What I <span class="u">reach for.</span></h2>
-  <p class="lede">Highlighted ones are daily drivers. Dashed ones are what I'm building on now.</p>
-  <div class="wall">
-    <div class="card row"><h3>Languages &amp; processing</h3><div class="chips"><span class="hot">Python</span><span class="hot">SQL</span><span class="hot">PySpark</span><span>Apache Spark</span><span>Pandas</span></div></div>
-    <div class="card row"><h3>Platforms &amp; storage</h3><div class="chips"><span class="hot">Databricks</span><span>Snowflake</span><span>Microsoft Azure</span><span>MongoDB</span></div></div>
-    <div class="card row"><h3>Orchestration &amp; practice</h3><div class="chips"><span>Apache Airflow</span><span>REST APIs</span><span class="hot">Data reconciliation</span><span>Data quality</span><span>Data modeling</span><span>ETL / ELT</span></div></div>
-    <div class="card row"><h3>Currently building on</h3><div class="chips"><span class="next">Google Cloud</span><span class="next">BigQuery</span><span class="next">Dataflow</span><span class="next">Cloud Storage</span></div></div>
-  </div>
-  <div class="side">
-    <div class="card">
-      <div class="k">Personal · Dec 2025 – Jan 2026</div>
-      <h3>Jarvis</h3>
-      <p>A hands-free AI voice assistant for my phone that answers questions and runs scheduled tasks by voice, built end to end in six weeks.</p>
-      <div class="tags">ChatGPT API · Python · Scheduler</div>
-    </div>
-    <div class="card">
-      <div class="k">Education · 2017 – 2021</div>
-      <h3>Anna University</h3>
-      <p>B.E. Electronics and Communication Engineering · First class</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="about"><div class="wrap about">
-  <div>
-   <div class="eyebrow">About me</div>
-   <h2>The person behind <span class="u">the pipelines.</span></h2>
-  </div>
-  <div class="about-body">
-   <p>I started in 2021 as a <b>Python developer</b>, building APIs and automating data prep for a global energy client. That's where I learned that most data problems are trust problems.</p>
-   <p>Since then I've moved data for <b>telecom, healthcare and supply chain</b> teams, and today I'm a <b>Data Engineer at Tredence</b>, helping a business retire a legacy store by proving every record made it across.</p>
-   <p>Outside work I like building things end to end. <b>Jarvis</b>, my hands-free voice assistant, came from that. Right now I'm going deep on <b>Google Cloud</b>: BigQuery, Dataflow and Cloud Storage.</p>
-  </div>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap"><div class="panel">
-  <div class="eyebrow">Contact</div>
-  <h2>Let's talk data.</h2>
-  <p class="lede"><b style="color:#fff;font-weight:600">Looking for Data Engineer roles on large-scale data platforms at product companies.</b> Happy to talk about data engineering, large migrations and data quality. Email or LinkedIn is the fastest way to reach me.</p>
-  <div class="mailrow">
-    <span class="addr" id="email">syogishmurthy@gmail.com</span>
-    <button class="btn primary" type="button" id="copyBtn">Copy email</button>
-    <a class="btn" href="https://www.linkedin.com/in/yogishmurthy/" target="_blank" rel="noopener">LinkedIn <span class="ar">↗</span></a>
-    <a class="btn" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Resume <span class="ar">↓</span></a>
-  </div>
-  <div id="copyMsg" aria-live="polite"></div>
-  <div class="quote">
-    <blockquote>“In God we trust. All others must bring data.”</blockquote>
-    <cite>W. Edwards Deming</cite>
-  </div>
-</div></div></section>
+  </section>
 </main>
 
-<footer><div class="wrap"><span>Yogish Murthy S · Bengaluru, India · © 2026</span><span>Designed and built by me, with plain HTML and CSS.</span></div></footer>
+<button class="ask" type="button" data-open-chat aria-expanded="false" aria-controls="chat">Ask about my work</button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <div class="chat-top"><h2 id="chat-title">Ask about my work</h2><button type="button" id="chat-close">Close</button></div>
+  <div class="chat-body" id="chat-body"><p class="note">Loading chat…</p></div>
+  <p class="chat-foot">AI answers from notes about Yogish. Messages go to an outside AI service, so leave out anything private.</p>
+</div>
 
-<script>
-// Copy email, falling back to selecting the address
-document.getElementById('copyBtn').addEventListener('click',function(){
-  var el=document.getElementById('email'),msg=document.getElementById('copyMsg'),txt=el.textContent.trim();
-  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Address selected. Press Ctrl+C to copy.';}
-  try{navigator.clipboard.writeText(txt).then(function(){msg.textContent='Email copied.';},sel);}catch(e){sel();}
-});
-
-// Count up the hero stats once they scroll into view
-(function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;io.unobserve(e.target);
-    var el=e.target,to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=null;
-    function step(t){t0=t0||t;var p=Math.min((t-t0)/1100,1);el.textContent=pre+Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);
-  });},{threshold:.4});
-  document.querySelectorAll('[data-count]').forEach(function(el){io.observe(el)});
-})();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
