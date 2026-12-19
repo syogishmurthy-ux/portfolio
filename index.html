@@ -33,32 +33,25 @@
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <div class="hero-copy">
+  <section class="hero-dark">
+    <div class="wrap">
       <p class="status"><i aria-hidden="true"></i>Open to data engineer roles at product companies</p>
       <h1>I prove that migrated data is correct.</h1>
       <p class="lead">I'm Yogish, a data engineer at Tredence in Bengaluru. On my current project I compare about 10 million records, 100+ fields each, between a legacy database and the platform replacing it, so the old system can be switched off with confidence.</p>
       <div class="actions">
-        <a class="pill fill" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
-        <a class="pill ghost" href="#case">Read the case study</a>
+        <a class="pill solid" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
+        <a class="pill light" href="#case">Read the case study</a>
       </div>
-    </div>
 
-    <figure class="report" aria-label="Illustration of a reconciliation report">
-      <div class="report-bar"><span>Reconciliation report</span><em>Illustration, not client data</em></div>
-      <div class="report-flow" aria-hidden="true">
-        <div><small>Source</small><b>Legacy database</b></div>
-        <svg viewBox="0 0 60 12" focusable="false"><path d="M0 6h54M48 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><small>Target</small><b>New platform</b></div>
-      </div>
-      <ul class="bars">
-        <li><span>Matched</span><i style="--w:92%"></i><b>Most records</b></li>
-        <li class="flag"><span>Mismatched</span><i style="--w:5%"></i><b>Field differs</b></li>
-        <li class="flag"><span>Missing</span><i style="--w:2%"></i><b>One side only</b></li>
-        <li class="flag"><span>Duplicated</span><i style="--w:1%"></i><b>Repeated key</b></li>
-      </ul>
-      <p class="report-foot">Every record gets one label. Every attribute is compared.</p>
-    </figure>
+      <div class="pipe-intro"><b>What a data engineer does</b><span>Moves data from where it is made to where it is used, and makes sure it arrives correct.</span></div>
+      <ol class="pipeline" aria-label="A data pipeline from sources to serving, with validation as my focus">
+        <li><small>Sources</small><b>Databases, APIs, files</b><em>MongoDB, REST APIs</em></li>
+        <li><small>Ingest</small><b>Move data in on a schedule</b><em>Spark, Airflow</em></li>
+        <li><small>Transform</small><b>Clean and reshape it</b><em>PySpark, SQL, Pandas</em></li>
+        <li class="focus"><small>Validate · my focus</small><b>Prove it matches the source</b><em>~10M records, 100+ attributes</em></li>
+        <li><small>Store and serve</small><b>Analysts and apps read it</b><em>Databricks, Snowflake, Azure</em></li>
+      </ol>
+    </div>
   </section>
 
   <section class="stats wrap" aria-label="At a glance">
