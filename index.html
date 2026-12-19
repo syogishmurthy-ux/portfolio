@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yogishmurthy.vercel.app/">
 <meta property="og:title" content="Yogish Murthy S, Data Engineer">
-<meta property="og:description" content="I prove that migrated data is correct: about 10 million records, 100+ fields each.">
+<meta property="og:description" content="I make sure data arrives intact: about 10 million records, 100+ fields each.">
 <meta property="og:image" content="https://yogishmurthy.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1226">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1726'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23fff' text-anchor='middle'%3EYM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1f2b'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23fff' text-anchor='middle'%3EYM%3C/text%3E%3Ccircle cx='50' cy='14' r='6' fill='%232447d6'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -24,98 +24,87 @@
 
 <header class="top">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="#main"><span class="logo" aria-hidden="true">YM</span>Yogish Murthy S</a>
+    <a class="brand" href="#main"><span class="logo" aria-hidden="true">YM<i></i></span><span class="brand-text"><b>Yogish</b><small>Murthy S.</small></span></a>
     <div class="nav-links">
-      <a href="#do">Focus</a><a href="#work">Work</a><a href="#case">Case study</a><a href="#experience">Experience</a>
+      <a href="#main">Home</a><a href="#work">Work</a><a href="#do">Services</a><a href="#skills">Skills</a><a href="#experience">About</a>
       <a class="pill dark" href="#contact">Contact</a>
     </div>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero-dark">
-    <div class="wrap">
-      <p class="status"><i aria-hidden="true"></i>Open to data engineer roles at product companies</p>
-      <h1>I prove that migrated data is correct.</h1>
-      <p class="lead">I'm Yogish, a data engineer at Tredence in Bengaluru. On my current project I compare about 10 million records, 100+ fields each, between a legacy database and the platform replacing it, so the old system can be switched off with confidence.</p>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Data engineer · Migration validation · PySpark</p>
+      <h1>I make sure data arrives. <em>Intact.</em></h1>
+      <p class="lead">Hi, I'm <b>Yogish Murthy</b>. I turn risky data migrations into something teams can trust. When a business moves from a legacy database to a new platform, I check every record and every field, so the old system can be switched off with confidence.</p>
       <div class="actions">
-        <a class="pill solid" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
-        <a class="pill light" href="#case">Read the case study</a>
+        <a class="pill fill" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
+        <a class="pill ghost" href="#work">See my work</a>
       </div>
-
-      <div class="pipe-intro"><b>What a data engineer does</b><span>Moves data from where it is made to where it is used, and makes sure it arrives correct.</span></div>
-      <ol class="pipeline" aria-label="A data pipeline from sources to serving, with validation as my focus">
-        <li><small>Sources</small><b>Databases, APIs, files</b><em>MongoDB, REST APIs</em></li>
-        <li><small>Ingest</small><b>Move data in on a schedule</b><em>Spark, Airflow</em></li>
-        <li><small>Transform</small><b>Clean and reshape it</b><em>PySpark, SQL, Pandas</em></li>
-        <li class="focus"><small>Validate · my focus</small><b>Prove it matches the source</b><em>~10M records, 100+ attributes</em></li>
-        <li><small>Store and serve</small><b>Analysts and apps read it</b><em>Databricks, Snowflake, Azure</em></li>
+    </div>
+    <div class="hero-art">
+      <p class="art-title">What a data engineer does, in five steps</p>
+      <ol class="stack">
+        <li><span>Sources</span><b>Databases, APIs, files</b></li>
+        <li><span>Ingest</span><b>Move data in on a schedule</b></li>
+        <li><span>Transform</span><b>Clean and reshape it</b></li>
+        <li class="focus"><span>Validate · my focus</span><b>Prove it matches the source</b></li>
+        <li><span>Serve</span><b>Analysts and apps read it</b></li>
       </ol>
     </div>
   </section>
 
   <section class="stats wrap" aria-label="At a glance">
-    <div><b>5+</b><span>years working with data</span></div>
-    <div><b>4</b><span>industries: supply chain, healthcare, telecom, energy</span></div>
-    <div><b>~10M</b><span>records reconciled on my current project</span></div>
-    <div><b>100+</b><span>attributes compared per record</span></div>
+    <div><b>5+</b><span>Years making data make sense.</span></div>
+    <div><b>4</b><span>Industries. Supply chain, healthcare, telecom, energy.</span></div>
+    <div><b>~10M</b><span>Records compared field by field.</span></div>
+    <div><b>100+</b><span>Attributes checked per record.</span></div>
   </section>
 
-  <section id="do" class="wrap do">
-    <h2>Where I'm most useful</h2>
-    <div class="dos">
-      <article><h3>Migration validation</h3><p>Proving a new platform holds the same data as the old one before the old one is switched off.</p><ul><li>Field-by-field reconciliation of ~10M records</li><li>Joins on business keys in PySpark</li><li>Mismatch reports people can read</li></ul></article>
-      <article><h3>Data pipelines</h3><p>Moving data in on a schedule and keeping it moving without someone watching.</p><ul><li>Spark pipelines into Azure for billing data</li><li>Scheduling with Airflow</li><li>Python and Pandas automation</li></ul></article>
-      <article><h3>Warehouse SQL</h3><p>Layered tables that analysts can trust, with sensitive fields protected.</p><ul><li>Snowflake on Azure for healthcare data</li><li>Masking and role-based access</li><li>Clean, readable SQL</li></ul></article>
+  <div class="strip" aria-label="Tools I use">
+    <ul><li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li><li>Snowflake</li><li>Azure</li><li>Airflow</li><li>MongoDB</li><li>Spark</li><li>Pandas</li></ul>
+    <ul aria-hidden="true"><li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li><li>Snowflake</li><li>Azure</li><li>Airflow</li><li>MongoDB</li><li>Spark</li><li>Pandas</li></ul>
+  </div>
+
+  <section id="do" class="wrap sec">
+    <div class="sec-head"><div><p class="eyebrow">01 / What I bring to the table</p><h2>Careful thinking.<br>Hands-on building.</h2></div><p class="sec-note">Enterprise data experience, applied the practical way. Useful engineering with a human on the other end.</p></div>
+    <div class="services">
+      <article><span class="num">01</span><h3>Migration validation</h3><p>Proving a new platform holds the same data as the old one, before the old one is switched off.</p><ul><li>Field-by-field reconciliation of ~10M records</li><li>Joins on business keys in PySpark</li><li>Mismatch reports people can read</li><li>Checks that run again on every load</li></ul></article>
+      <article><span class="num">02</span><h3>Data pipelines</h3><p>Getting data in on a schedule, and keeping it moving without someone watching.</p><ul><li>Spark pipelines into Azure for billing data</li><li>Scheduling and dependencies with Airflow</li><li>Python and Pandas automation</li><li>APIs for logistics data</li></ul></article>
+      <article><span class="num">03</span><h3>Warehouse SQL</h3><p>Layered tables that analysts can trust, with sensitive fields protected.</p><ul><li>Snowflake on Azure for healthcare data</li><li>Masking and role-based access</li><li>Clean, readable SQL</li><li>Layered models, raw to reporting</li></ul></article>
     </div>
   </section>
 
-  <section id="work" class="wrap work">
-    <h2>Selected work</h2>
-    <div class="projects">
-      <a class="project lead-project" href="#case">
-        <div class="project-text"><p class="tag">Client project, Tredence, 2026</p><h3>Retiring a legacy product database</h3><p>Checking about 10 million records field by field before the old MongoDB store is switched off. I'm one of two engineers on it.</p><span class="more">Read the case study</span></div>
-        <svg viewBox="0 0 360 170" role="img" aria-label="Two tables compared, with a few differing cells highlighted" focusable="false">
-          <g fill="#fff" stroke="#0e1726" stroke-width="1.5"><rect x="12" y="20" width="140" height="130" rx="8"/><rect x="208" y="20" width="140" height="130" rx="8"/></g>
-          <g stroke="#c4ccdb" stroke-width="6" stroke-linecap="round"><path d="M28 48h60M28 72h92M28 96h50M28 120h76M224 48h60M224 72h92M224 96h50M224 120h76"/></g>
-          <path d="M222 90h66" stroke="#d98a00" stroke-width="6" stroke-linecap="round"/><path d="M222 114h84" stroke="#d98a00" stroke-width="6" stroke-linecap="round"/>
-          <path d="M162 85h36M188 77l10 8-10 8" fill="none" stroke="#1f4fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+  <section id="work" class="wrap sec">
+    <div class="sec-head"><div><p class="eyebrow">02 / A few things I've worked on</p><h2>Built with care.<br>And a few late nights.</h2></div><p class="sec-note">One client project and two I built for myself. Different problems, the same habit of checking.</p></div>
+    <div class="cards">
+      <a class="card" href="#case">
+        <div class="thumb sage"><div class="tiles"><span class="tile">legacy_db</span><i>→</i><span class="tile">compare()</span><i>→</i><span class="tile">report</span></div></div>
+        <div class="card-text"><p class="tag">Client project · Tredence · 2026</p><h3>Retiring a legacy product database</h3><p>Checking about 10 million records field by field before the old MongoDB store is switched off. I'm one of two engineers on it.</p><span class="more">Read the case study</span></div>
       </a>
-      <a class="project" href="https://github.com/syogishmurthy-ux/retailpulse-lakehouse" target="_blank" rel="noopener">
-        <p class="tag">Personal project, in progress</p><h3>RetailPulse</h3><p>A retail data platform on Databricks built on deliberately messy simulated data: duplicates, late events and broken rows.</p><span class="more">View on GitHub</span>
+      <a class="card" href="https://github.com/syogishmurthy-ux/retailpulse-lakehouse" target="_blank" rel="noopener">
+        <div class="thumb peach"><div class="tiles"><span class="tile">raw</span><i>→</i><span class="tile">clean</span><i>→</i><span class="tile">ready</span></div></div>
+        <div class="card-text"><p class="tag">Personal project · In progress</p><h3>RetailPulse</h3><p>A retail data platform on Databricks, built on deliberately messy simulated data: duplicates, late events and broken rows.</p><span class="more">View on GitHub</span></div>
       </a>
-      <div class="project">
-        <p class="tag">Personal project, Dec 2025 to Jan 2026</p><h3>Jarvis</h3><p>A hands-free voice assistant for my phone that answers questions and runs scheduled tasks. Built with Python and the ChatGPT API.</p>
+      <div class="card">
+        <div class="thumb lav"><div class="tiles"><span class="tile">voice</span><i>→</i><span class="tile">intent</span><i>→</i><span class="tile">action</span></div></div>
+        <div class="card-text"><p class="tag">Personal project · Dec 2025 to Jan 2026</p><h3>Jarvis</h3><p>A hands-free voice assistant for my phone that answers questions and runs scheduled tasks. Built with Python and the ChatGPT API.</p></div>
       </div>
     </div>
   </section>
 
   <section id="case" class="case">
     <div class="wrap">
-      <h2>How do you prove a migration worked?</h2>
+      <p class="eyebrow">Case study</p>
+      <h2>How do you prove<br>a migration worked?</h2>
       <p class="section-lead">A supply chain business is moving its product master data off MongoDB. The old store can't be switched off until people trust the new one. This is how each load is checked.</p>
-
       <dl class="facts">
         <div><dt>Role</dt><dd>One of two engineers</dd></div>
         <div><dt>Stack</dt><dd>PySpark, Databricks, MongoDB</dd></div>
         <div><dt>Scale</dt><dd>~10M records, 100+ attributes each</dd></div>
         <div><dt>Outcome</dt><dd>Validation from days to hours</dd></div>
       </dl>
-
-      <figure class="arch" aria-label="Architecture of the reconciliation: two sources are joined on the business key, every attribute is compared, each record is labelled, and a mismatch report is produced.">
-        <div class="row two"><div class="node"><small>Source</small><b>Legacy MongoDB store</b></div><div class="node"><small>Target</small><b>New platform</b></div></div>
-        <div class="wire"></div>
-        <div class="row"><div class="node"><small>Join · PySpark on Databricks</small><b>Match records on the business key</b></div></div>
-        <div class="wire"></div>
-        <div class="row"><div class="node"><small>Compare</small><b>Every attribute of every record, 100+ in all</b></div></div>
-        <div class="wire split"></div>
-        <div class="row four"><div class="node ok"><b>Matched</b></div><div class="node warn"><b>Mismatched</b></div><div class="node warn"><b>Missing</b><small>One side only</small></div><div class="node warn"><b>Duplicated</b><small>Repeated key</small></div></div>
-        <div class="wire"></div>
-        <div class="row"><div class="node final"><small>Delivered on every load</small><b>Mismatch report for stakeholders</b></div></div>
-        <figcaption>The shape of the reconciliation. Illustration, not client data.</figcaption>
-      </figure>
-
       <div class="explorer">
         <div class="steps" role="tablist" aria-label="How each load is checked">
           <button class="step" role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button"><span>1</span>Agree what correct means</button>
@@ -145,7 +134,6 @@
           <p class="notes"><b>Technical notes</b>Validating about 10 million records went from days of manual checks to hours.</p>
         </div>
       </div>
-
       <div class="story">
         <div><h3>Why row counts weren't enough</h3><p>Ten million rows on both sides says nothing about whether a price, a unit or a category came across correctly. Checking by hand took days, and only covered samples.</p></div>
         <div><h3>What changed</h3><p>Sign-off now rests on a report anyone can read, not on spot checks.</p></div>
@@ -153,33 +141,19 @@
     </div>
   </section>
 
-  <section id="experience" class="wrap exp">
-    <h2>Experience</h2>
+  <section id="experience" class="wrap sec">
+    <div class="sec-head"><div><p class="eyebrow">03 / The human behind the pipelines</p><h2>Serious about the work.<br>Easy to work with.</h2></div></div>
+    <p class="about">I'm a data engineer with 5+ years across supply chain, healthcare, telecom and energy. I like the unglamorous part of data work: making sure what arrives is what was sent. My approach is simple. Understand the problem, agree what correct means, build carefully, and stay involved until it's running.</p>
     <ol class="jobs">
-      <li>
-        <p class="when">Feb 2026 to now</p>
-        <div><h3>Tredence</h3><p class="role">Associate Manager, data engineering</p></div>
-        <p>Product master data migration for a supply chain client, described above.</p>
-      </li>
-      <li>
-        <p class="when">Jan 2021 to Jan 2026</p>
-        <div><h3>YDI</h3><p class="role">Python developer, then data engineer, then senior data engineer</p></div>
-        <dl>
-          <div><dt>Healthcare, 2024 to 2026</dt><dd>Layered SQL in Snowflake on Azure, with masking and role-based access for sensitive fields.</dd></div>
-          <div><dt>Telecom, 2023 to 2024</dt><dd>Spark pipelines bringing billing data into Azure, scheduled with Airflow.</dd></div>
-          <div><dt>Energy, 2021 to 2023</dt><dd>Python APIs and Pandas automation for logistics data.</dd></div>
-        </dl>
-      </li>
-      <li>
-        <p class="when">2017 to 2021</p>
-        <div><h3>Anna University</h3><p class="role">B.E. Electronics and Communication Engineering</p></div>
-        <p>First class.</p>
-      </li>
+      <li><p class="when">Feb 2026 to now</p><div><h3>Tredence</h3><p class="role">Associate Manager, data engineering</p></div><p>Product master data migration for a supply chain client, described above.</p></li>
+      <li><p class="when">Jan 2021 to Jan 2026</p><div><h3>YDI</h3><p class="role">Python developer, then data engineer, then senior data engineer</p></div>
+        <dl><div><dt>Healthcare, 2024 to 2026</dt><dd>Layered SQL in Snowflake on Azure, with masking and role-based access for sensitive fields.</dd></div><div><dt>Telecom, 2023 to 2024</dt><dd>Spark pipelines bringing billing data into Azure, scheduled with Airflow.</dd></div><div><dt>Energy, 2021 to 2023</dt><dd>Python APIs and Pandas automation for logistics data.</dd></div></dl></li>
+      <li><p class="when">2017 to 2021</p><div><h3>Anna University</h3><p class="role">B.E. Electronics and Communication Engineering</p></div><p>First class.</p></li>
     </ol>
   </section>
 
-  <section id="skills" class="wrap skills">
-    <h2>Tools</h2>
+  <section id="skills" class="wrap sec">
+    <div class="sec-head"><div><p class="eyebrow">04 / Tools</p><h2>What I reach for.</h2></div></div>
     <dl class="tools">
       <div><dt>Use most</dt><dd><ul class="chiplist"><li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li></ul></dd></div>
       <div><dt>Have worked with</dt><dd><ul class="chiplist"><li>Spark</li><li>Pandas</li><li>Snowflake</li><li>Azure</li><li>MongoDB</li><li>Airflow</li><li>REST APIs</li></ul></dd></div>
@@ -187,9 +161,10 @@
     </dl>
   </section>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Hiring a data engineer?</h2>
+  <section id="contact" class="wrap sec">
+    <div class="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk about<br>your data.</h2>
       <p class="section-lead">I'm looking for work on large-scale data platforms at a product company. Email is the fastest way to reach me.</p>
       <a class="mail" id="email" href="mailto:syogishmurthy@gmail.com">syogishmurthy@gmail.com</a>
       <div class="actions">
@@ -204,7 +179,6 @@
 </main>
 
 <footer class="foot wrap"><span>Yogish Murthy S, Bengaluru, India</span><span>© 2026</span></footer>
-
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
