@@ -9,156 +9,213 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yogishmurthy.vercel.app/">
 <meta property="og:title" content="Yogish Murthy S, Data Engineer">
-<meta property="og:description" content="I move large datasets to new platforms, then check that every field arrived intact.">
+<meta property="og:description" content="Ten million records moved. Every field checked.">
 <meta property="og:image" content="https://yogishmurthy.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffe24a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%231b1f3b' text-anchor='middle'%3EYM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f3f4fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b4eff'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23fff' text-anchor='middle'%3EYM%3C/text%3E%3Ccircle cx='51' cy='13' r='6' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav wrap" aria-label="Main">
-  <a class="nav-name" href="#main">Yogish Murthy S</a>
-  <div class="nav-links">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+<header class="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#main"><span class="logo" aria-hidden="true">YM</span>Yogish Murthy S</a>
+    <div class="nav-links">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+      <a class="pill dark" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
 
 <main id="main">
-  <header class="hero">
-    <div class="wrap">
-      <h1>Yogish <span>Murthy S</span></h1>
-      <div class="hero-row">
-        <p class="lead">Data engineer at Tredence, Bengaluru. I move large datasets to new platforms, then check that every field arrived intact.</p>
-        <div class="hero-side">
-          <div class="actions">
-            <a class="btn fill" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
-            <button class="btn" type="button" data-open-chat>Ask about my work</button>
-          </div>
-          <p class="note">Open to data engineer roles at product companies.</p>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="status"><i aria-hidden="true"></i>Open to data engineer roles at product companies</p>
+      <h1>Ten million records moved. <em>I checked every field.</em></h1>
+      <p class="lead">Hi, I'm Yogish, a data engineer at Tredence in Bengaluru. When a business moves its data to a new platform, I build the checks that prove nothing was lost or changed on the way.</p>
+      <div class="actions">
+        <a class="pill fill" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
+        <a class="pill line" href="#work">See my work</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-label="Chat with my assistant">
+      <span class="sticker s1" aria-hidden="true">PySpark</span>
+      <span class="sticker s2" aria-hidden="true">Databricks</span>
+      <span class="sticker s3" aria-hidden="true">100+ attributes</span>
+      <div class="askcard">
+        <p class="askcard-title"><span class="dot" aria-hidden="true"></span>Ask my AI assistant</p>
+        <p class="askcard-sub">It answers from my own notes. Pick a question:</p>
+        <div class="chips">
+          <button type="button" data-q="What did he do at Tredence?">What did he do at Tredence?</button>
+          <button type="button" data-q="What did he do before that?">What did he do before that?</button>
+          <button type="button" data-q="Which tools does he use?">Which tools does he use?</button>
+          <button type="button" data-q="Is he open to roles?">Is he open to roles?</button>
         </div>
-      </div>
-    </div>
-    <figure class="sheet">
-      <canvas id="sheet" role="img" aria-label="A dense grid of short bars, like a printed table. A few cells are marked with yellow highlighter."></canvas>
-      <figcaption class="wrap">Each row is a record, each column an attribute. The row count matches. The yellow cells don't. <span>Illustration, not client data.</span></figcaption>
-    </figure>
-  </header>
-
-  <section id="work" class="wrap">
-    <div class="head">
-      <h2>Retiring a legacy product database</h2>
-      <p class="lead">A supply chain business is moving its product master data off MongoDB. The old store can't be switched off until people trust the new one. I'm one of two engineers on it.</p>
-    </div>
-
-    <figure class="flow">
-      <div class="flow-sources">
-        <div class="node"><b>MongoDB</b><span>Legacy store</span></div>
-        <div class="node"><b>New platform</b><span>Migration target</span></div>
-      </div>
-      <i class="pipe merge" aria-hidden="true"></i>
-      <div class="node"><b>Join on business key</b><span>PySpark on Databricks</span></div>
-      <i class="pipe" aria-hidden="true"></i>
-      <div class="node"><b>Compare every field</b><span>100+ attributes per record</span></div>
-      <i class="pipe" aria-hidden="true"></i>
-      <div class="node out"><b>Mismatch report</b>
-        <ul><li>Matched</li><li class="hl">Mismatched</li><li class="hl">Missing</li><li class="hl">Duplicated</li></ul>
-      </div>
-      <figcaption>How each load is checked</figcaption>
-    </figure>
-
-    <div class="story">
-      <div>
-        <h3>Why row counts weren't enough</h3>
-        <p>Ten million rows on both sides says nothing about whether a price, a unit or a category came across correctly. Checking by hand took days, and only covered samples.</p>
-      </div>
-      <div>
-        <h3>What I did</h3>
-        <p>First I wrote down what "correct" means and got stakeholders to sign it off. Then I built the checks in PySpark, so every attribute is compared and every record gets a label. They run again on every load.</p>
-      </div>
-      <div>
-        <h3>What changed</h3>
-        <p>Validating about 10 million records now takes <mark>hours instead of days</mark>. Sign-off rests on a report anyone can read, not on spot checks.</p>
+        <button class="askcard-type" type="button" data-open-chat>Or type your own question</button>
       </div>
     </div>
   </section>
 
-  <section id="experience" class="band">
+  <section class="stats wrap" aria-label="At a glance">
+    <div><b>5+</b><span>years working with data</span></div>
+    <div><b>4</b><span>industries: supply chain, healthcare, telecom, energy</span></div>
+    <div><b>~10M</b><span>records reconciled on my current project</span></div>
+    <div><b>100+</b><span>attributes compared per record</span></div>
+  </section>
+
+  <div class="marquee" aria-label="Tools I use">
+    <ul>
+      <li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li><li>Snowflake</li><li>Azure</li><li>Airflow</li><li>MongoDB</li><li>Spark</li><li>Pandas</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li><li>Snowflake</li><li>Azure</li><li>Airflow</li><li>MongoDB</li><li>Spark</li><li>Pandas</li>
+    </ul>
+  </div>
+
+  <section id="work" class="wrap work">
+    <h2>Selected work</h2>
+    <p class="section-lead">One client project and two I built for myself.</p>
+    <div class="cards">
+      <a class="card sky" href="#case">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Two tables side by side. A few cells are marked yellow where the values differ." focusable="false">
+          <g fill="#fff" stroke="#11142b" stroke-width="3">
+            <rect x="26" y="40" width="140" height="150" rx="12"/><rect x="234" y="40" width="140" height="150" rx="12"/>
+          </g>
+          <g stroke="#11142b" stroke-width="3" stroke-linecap="round">
+            <path d="M44 66h60M44 92h84M44 118h50M44 144h72M44 170h58"/>
+            <path d="M252 66h60M252 92h84M252 118h50M252 144h72M252 170h58" opacity=".5"/>
+          </g>
+          <rect x="248" y="105" width="64" height="26" rx="7" fill="#ffc83d"/><path d="M252 118h50" stroke="#11142b" stroke-width="3" stroke-linecap="round"/>
+          <rect x="248" y="157" width="72" height="26" rx="7" fill="#ffc83d"/><path d="M252 170h58" stroke="#11142b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M174 115h52M216 105l12 10-12 10" fill="none" stroke="#2b4eff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="96" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#11142b">Old store</text>
+          <text x="304" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#11142b">New platform</text>
+        </svg>
+        <div class="card-text"><p class="tag">Client project, Tredence</p><h3>Retiring a legacy product database</h3><p>Checking about 10 million records field by field before the old MongoDB store is switched off.</p><span class="more">Read the case study</span></div>
+      </a>
+      <a class="card butter" href="https://github.com/syogishmurthy-ux/retailpulse-lakehouse" target="_blank" rel="noopener">
+        <svg viewBox="0 0 400 230" role="img" aria-label="Three stacked layers labelled raw, clean and ready to use." focusable="false">
+          <g stroke="#11142b" stroke-width="3" stroke-linejoin="round">
+            <rect x="70" y="150" width="260" height="46" rx="14" fill="#fff"/>
+            <rect x="70" y="96" width="260" height="46" rx="14" fill="#cfdcff"/>
+            <rect x="70" y="42" width="260" height="46" rx="14" fill="#2b4eff"/>
+          </g>
+          <g font-size="17" font-weight="700" text-anchor="middle">
+            <text x="200" y="179" fill="#11142b">Raw files</text>
+            <text x="200" y="125" fill="#11142b">Cleaned tables</text>
+            <text x="200" y="71" fill="#fff">Ready for reports</text>
+          </g>
+          <path d="M200 148v-4M200 94v-4" stroke="#11142b" stroke-width="3"/>
+          <circle cx="352" cy="64" r="16" fill="#ffc83d" stroke="#11142b" stroke-width="3"/><path d="M345 64h14M352 57v14" stroke="#11142b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="card-text"><p class="tag">Personal project, in progress</p><h3>RetailPulse</h3><p>A retail data platform on Databricks with messy simulated data: duplicates, late events and broken rows.</p><span class="more">See it on GitHub</span></div>
+      </a>
+      <div class="card blush">
+        <svg viewBox="0 0 400 230" role="img" aria-label="A phone with sound waves, for a voice assistant." focusable="false">
+          <rect x="140" y="22" width="120" height="196" rx="22" fill="#fff" stroke="#11142b" stroke-width="3"/>
+          <rect x="178" y="32" width="44" height="8" rx="4" fill="#11142b"/>
+          <g stroke="#2b4eff" stroke-width="7" stroke-linecap="round"><path d="M164 112v14M176 98v42M188 84v70M200 72v94M212 84v70M224 98v42M236 112v14"/></g>
+          <circle cx="200" cy="188" r="14" fill="#ffc83d" stroke="#11142b" stroke-width="3"/>
+          <g fill="none" stroke="#11142b" stroke-width="3" stroke-linecap="round"><path d="M96 90q-14 25 0 50M72 74q-26 41 0 82"/><path d="M304 90q14 25 0 50M328 74q26 41 0 82"/></g>
+        </svg>
+        <div class="card-text"><p class="tag">Personal project, Dec 2025 to Jan 2026</p><h3>Jarvis</h3><p>A hands-free voice assistant for my phone. It answers questions and runs scheduled tasks by voice.</p><span class="more plain">Built with Python and the ChatGPT API</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="case" class="case">
     <div class="wrap">
-      <h2>Experience</h2>
-      <ol class="jobs">
-        <li>
-          <p class="when">Feb 2026 to now</p>
-          <div><h3>Tredence</h3><p class="role">Associate Manager, data engineering</p></div>
-          <p>Product master data migration for a supply chain client, described above.</p>
-        </li>
-        <li>
-          <p class="when">Jan 2021 to Jan 2026</p>
-          <div><h3>YDI</h3><p class="role">Python developer, then data engineer, then senior data engineer</p></div>
-          <dl>
-            <div><dt>Healthcare, 2024 to 2026</dt><dd>Layered SQL in Snowflake on Azure, with masking and role-based access for sensitive fields.</dd></div>
-            <div><dt>Telecom, 2023 to 2024</dt><dd>Spark pipelines bringing billing data into Azure, scheduled with Airflow.</dd></div>
-            <div><dt>Energy, 2021 to 2023</dt><dd>Python APIs and Pandas automation for logistics data.</dd></div>
-          </dl>
-        </li>
-        <li>
-          <p class="when">2017 to 2021</p>
-          <div><h3>Anna University</h3><p class="role">B.E. Electronics and Communication Engineering</p></div>
-          <p>First class.</p>
-        </li>
-      </ol>
+      <h2>Retiring a legacy product database</h2>
+      <p class="section-lead">A supply chain business is moving its product master data off MongoDB. The old store can't be switched off until people trust the new one. I'm one of two engineers on it.</p>
+
+      <figure class="flow">
+        <div class="flow-sources">
+          <div class="node"><b>MongoDB</b><span>Legacy store</span></div>
+          <div class="node"><b>New platform</b><span>Migration target</span></div>
+        </div>
+        <i class="pipe merge" aria-hidden="true"></i>
+        <div class="node"><b>Join on business key</b><span>PySpark on Databricks</span></div>
+        <i class="pipe" aria-hidden="true"></i>
+        <div class="node"><b>Compare every field</b><span>100+ attributes per record</span></div>
+        <i class="pipe" aria-hidden="true"></i>
+        <div class="node out"><b>Mismatch report</b>
+          <ul><li>Matched</li><li class="hl">Mismatched</li><li class="hl">Missing</li><li class="hl">Duplicated</li></ul>
+        </div>
+        <figcaption>How each load is checked</figcaption>
+      </figure>
+
+      <div class="story">
+        <div><h3>Why row counts weren't enough</h3><p>Ten million rows on both sides says nothing about whether a price, a unit or a category came across correctly. Checking by hand took days, and only covered samples.</p></div>
+        <div><h3>What I did</h3><p>First I wrote down what "correct" means and got stakeholders to sign it off. Then I built the checks in PySpark, so every attribute is compared and every record gets a label. They run again on every load.</p></div>
+        <div><h3>What changed</h3><p>Validating about 10 million records now takes <mark>hours instead of days</mark>. Sign-off rests on a report anyone can read, not on spot checks.</p></div>
+      </div>
     </div>
   </section>
 
-  <section id="projects" class="wrap">
-    <h2>Projects</h2>
-    <div class="projects">
-      <article>
-        <h3>RetailPulse</h3>
-        <p class="status"><mark>In progress</mark></p>
-        <p>A retail lakehouse I'm using to learn a full platform end to end: simulated sales, shipment and product feeds, loaded into Databricks and shaped into tables a store team could use. The data is deliberately messy, with duplicates, late events and broken rows.</p>
-        <p><a href="https://github.com/syogishmurthy-ux/retailpulse-lakehouse" target="_blank" rel="noopener">See RetailPulse on GitHub</a></p>
-      </article>
-      <article>
-        <h3>Jarvis</h3>
-        <p class="status">Dec 2025 to Jan 2026</p>
-        <p>A hands-free voice assistant for my phone. It answers questions and runs scheduled tasks by voice. Built with Python and the ChatGPT API.</p>
-      </article>
+  <section id="experience" class="wrap exp">
+    <h2>Where I've worked</h2>
+    <ol class="jobs">
+      <li>
+        <p class="when">Feb 2026 to now</p>
+        <div><h3>Tredence</h3><p class="role">Associate Manager, data engineering</p></div>
+        <p>Product master data migration for a supply chain client, described above.</p>
+      </li>
+      <li>
+        <p class="when">Jan 2021 to Jan 2026</p>
+        <div><h3>YDI</h3><p class="role">Python developer, then data engineer, then senior data engineer</p></div>
+        <dl>
+          <div><dt>Healthcare, 2024 to 2026</dt><dd>Layered SQL in Snowflake on Azure, with masking and role-based access for sensitive fields.</dd></div>
+          <div><dt>Telecom, 2023 to 2024</dt><dd>Spark pipelines bringing billing data into Azure, scheduled with Airflow.</dd></div>
+          <div><dt>Energy, 2021 to 2023</dt><dd>Python APIs and Pandas automation for logistics data.</dd></div>
+        </dl>
+      </li>
+      <li>
+        <p class="when">2017 to 2021</p>
+        <div><h3>Anna University</h3><p class="role">B.E. Electronics and Communication Engineering</p></div>
+        <p>First class.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills" class="skills">
+    <div class="wrap">
+      <h2>Tools</h2>
+      <dl class="tools">
+        <div><dt>Use most</dt><dd><ul class="chiplist"><li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li></ul></dd></div>
+        <div><dt>Have worked with</dt><dd><ul class="chiplist"><li>Spark</li><li>Pandas</li><li>Snowflake</li><li>Azure</li><li>MongoDB</li><li>Airflow</li><li>REST APIs</li></ul></dd></div>
+        <div><dt>Learning now</dt><dd><ul class="chiplist soft"><li>Google Cloud</li><li>BigQuery</li><li>Dataflow</li><li>Cloud Storage</li></ul></dd></div>
+      </dl>
     </div>
-    <dl class="tools">
-      <div><dt>Use most</dt><dd>Python, SQL, PySpark, Databricks</dd></div>
-      <div><dt>Have worked with</dt><dd>Spark, Pandas, Snowflake, Azure, MongoDB, Airflow, REST APIs</dd></div>
-      <div><dt>Learning now</dt><dd>Google Cloud: BigQuery, Dataflow, Cloud Storage</dd></div>
-    </dl>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
       <h2>Hiring a data engineer?</h2>
-      <p class="lead">I'm looking for work on large-scale data platforms at a product company. Email is the fastest way to reach me.</p>
+      <p class="section-lead">I'm looking for work on large-scale data platforms at a product company. Email is the fastest way to reach me.</p>
       <a class="mail" id="email" href="mailto:syogishmurthy@gmail.com">syogishmurthy@gmail.com</a>
       <div class="actions">
-        <button class="btn" type="button" id="copy">Copy email</button>
-        <a class="btn" href="https://www.linkedin.com/in/yogishmurthy/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/syogishmurthy-ux" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
+        <button class="pill light" type="button" id="copy">Copy email</button>
+        <a class="pill light" href="https://www.linkedin.com/in/yogishmurthy/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill light" href="https://github.com/syogishmurthy-ux" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill sun" href="resume.pdf" download="Yogish_Murthy_S_Data_Engineer_Resume.pdf">Download resume</a>
       </div>
       <p class="note" id="copied" role="status"></p>
     </div>
   </section>
 </main>
 
-<button class="ask" type="button" data-open-chat aria-expanded="false" aria-controls="chat">Ask about my work</button>
+<footer class="foot wrap"><span>Yogish Murthy S, Bengaluru, India</span><span>© 2026</span></footer>
+
+<button class="ask" type="button" data-open-chat aria-expanded="false" aria-controls="chat">Ask my assistant</button>
 <div class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
-  <div class="chat-top"><h2 id="chat-title">Ask about my work</h2><button type="button" id="chat-close">Close</button></div>
+  <div class="chat-top"><h2 id="chat-title">Ask my assistant</h2><button type="button" id="chat-close">Close</button></div>
   <div class="chat-body" id="chat-body"><p class="note">Loading chat…</p></div>
   <p class="chat-foot">AI answers from notes about Yogish. Messages go to an outside AI service, so leave out anything private.</p>
 </div>
