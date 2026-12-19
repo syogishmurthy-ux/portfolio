@@ -5,13 +5,7 @@ document.getElementById('copy').addEventListener('click', async () => {
   catch { note.textContent = 'Copying is blocked here. Select the address above instead.'; }
 });
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Hero illustration: freeze it on a clear frame when motion is reduced
-const scene = document.getElementById('scene');
-
-
-// Click-through pipeline: tabs with arrow-key support
+// Case study: tabs with arrow-key support
 const tabs = [...document.querySelectorAll('.step')];
 const select = (tab, focus) => {
   tabs.forEach((other) => {
@@ -32,29 +26,12 @@ tabs.forEach((tab, index) => {
   });
 });
 
-// Reading progress bar
-const bar = document.querySelector('.progress');
-const onScroll = () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-};
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
+// Highlight the nav link for the section on screen
 if ('IntersectionObserver' in window) {
-  // Highlight the nav link for the section on screen
   const links = [...document.querySelectorAll('.nav-links a[href^="#"]:not(.pill)')];
   const spy = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
     links.forEach((link) => link.classList.toggle('on', link.getAttribute('href') === '#' + entry.target.id));
   }), { rootMargin: '-40% 0px -55% 0px' });
   ['do', 'work', 'case', 'experience'].forEach((id) => spy.observe(document.getElementById(id)));
-
-  // Fade items in once as they scroll into view
-  if (!reduceMotion) {
-    const items = document.querySelectorAll('.card, .dobox, .story > div, .jobs > li, .tools > div, .stats > div, .explorer');
-    const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); reveal.unobserve(entry.target); }
-    }), { threshold: .12 });
-    items.forEach((item, index) => { item.classList.add('reveal'); item.style.setProperty('--rd', (index % 3) * .08 + 's'); reveal.observe(item); });
-  }
 }
