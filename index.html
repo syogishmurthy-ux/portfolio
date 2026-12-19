@@ -44,18 +44,14 @@
       </div>
     </div>
 
-    <div class="hero-art" aria-label="Chat with my assistant">
-      <div class="askcard">
-        <p class="askcard-title"><span class="dot" aria-hidden="true"></span>Ask my AI assistant</p>
-        <p class="askcard-sub">It answers from my own notes. Pick a question:</p>
-        <div class="chips">
-          <button type="button" data-q="What did he do at Tredence?">What did he do at Tredence?</button>
-          <button type="button" data-q="What did he do before that?">What did he do before that?</button>
-          <button type="button" data-q="Which tools does he use?">Which tools does he use?</button>
-          <button type="button" data-q="Is he open to roles?">Is he open to roles?</button>
-        </div>
-        <button class="askcard-type" type="button" data-open-chat>Or type your own question</button>
-      </div>
+    <div class="hero-art" aria-label="At a glance">
+      <dl class="glance">
+        <div><dt>Currently</dt><dd>Data engineer at Tredence</dd></div>
+        <div><dt>Focus</dt><dd>Data migration and reconciliation</dd></div>
+        <div><dt>Main tools</dt><dd>PySpark, Databricks, SQL, Python</dd></div>
+        <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
+        <div><dt>Looking for</dt><dd>Data engineer roles at product companies</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -199,12 +195,6 @@
 
 <footer class="foot wrap"><span>Yogish Murthy S, Bengaluru, India</span><span>© 2026</span></footer>
 
-<button class="ask" type="button" data-open-chat aria-expanded="false" aria-controls="chat">Ask my assistant</button>
-<div class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
-  <div class="chat-top"><h2 id="chat-title">Ask my assistant</h2><button type="button" id="chat-close">Close</button></div>
-  <div class="chat-body" id="chat-body"><p class="note">Loading chat…</p></div>
-  <p class="chat-foot">AI answers from notes about Yogish. Messages go to an outside AI service, so leave out anything private.</p>
-</div>
 
 <script src="/assets/site.js" defer></script>
 </body>
