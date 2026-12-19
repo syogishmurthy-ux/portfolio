@@ -103,6 +103,26 @@
       <h2>How do you prove a migration worked?</h2>
       <p class="section-lead">A supply chain business is moving its product master data off MongoDB. The old store can't be switched off until people trust the new one. This is how each load is checked.</p>
 
+      <dl class="facts">
+        <div><dt>Role</dt><dd>One of two engineers</dd></div>
+        <div><dt>Stack</dt><dd>PySpark, Databricks, MongoDB</dd></div>
+        <div><dt>Scale</dt><dd>~10M records, 100+ attributes each</dd></div>
+        <div><dt>Outcome</dt><dd>Validation from days to hours</dd></div>
+      </dl>
+
+      <figure class="arch" aria-label="Architecture of the reconciliation: two sources are joined on the business key, every attribute is compared, each record is labelled, and a mismatch report is produced.">
+        <div class="row two"><div class="node"><small>Source</small><b>Legacy MongoDB store</b></div><div class="node"><small>Target</small><b>New platform</b></div></div>
+        <div class="wire"></div>
+        <div class="row"><div class="node"><small>Join · PySpark on Databricks</small><b>Match records on the business key</b></div></div>
+        <div class="wire"></div>
+        <div class="row"><div class="node"><small>Compare</small><b>Every attribute of every record, 100+ in all</b></div></div>
+        <div class="wire split"></div>
+        <div class="row four"><div class="node ok"><b>Matched</b></div><div class="node warn"><b>Mismatched</b></div><div class="node warn"><b>Missing</b><small>One side only</small></div><div class="node warn"><b>Duplicated</b><small>Repeated key</small></div></div>
+        <div class="wire"></div>
+        <div class="row"><div class="node final"><small>Delivered on every load</small><b>Mismatch report for stakeholders</b></div></div>
+        <figcaption>The shape of the reconciliation. Illustration, not client data.</figcaption>
+      </figure>
+
       <div class="explorer">
         <div class="steps" role="tablist" aria-label="How each load is checked">
           <button class="step" role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button"><span>1</span>Agree what correct means</button>

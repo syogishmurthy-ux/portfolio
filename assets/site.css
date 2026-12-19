@@ -140,3 +140,24 @@ dl,dd{margin:0}dt{font-weight:650}dd{color:var(--soft)}
   .foot{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.25rem;padding-block:1.25rem;border-block:1px solid var(--line)}
+.facts dt{font-size:.8125rem;color:var(--soft);font-weight:600}.facts dd{margin-top:.2rem;color:var(--ink);font-weight:600}
+.arch{margin:2rem 0 0;padding:clamp(1.25rem,3vw,2.25rem);background:#12172a;color:#fff;border-radius:18px;box-shadow:var(--shadow);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.arch .row{display:grid;gap:.9rem;max-width:44rem;margin-inline:auto}
+.arch .row.two{grid-template-columns:1fr 1fr}.arch .row.four{grid-template-columns:repeat(4,1fr);max-width:50rem}
+.arch .node{padding:.9rem 1.1rem;border:1px solid #2b3354;background:#1a2040;border-radius:12px;display:grid;gap:.2rem}
+.arch .node small{font:500 .6875rem/1.3 var(--mono);color:#9aa6d6;letter-spacing:.02em}
+.arch .node b{font-weight:650;font-size:1rem}
+.arch .node.ok{border-color:#2a6a55;background:#12302a}
+.arch .node.warn{border-color:#7a5a1c;background:#2a2314}
+.arch .node.final{border-color:#4c63d6;background:#1b2358}
+.arch .wire{position:relative;height:1.6rem}
+.arch .wire::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #3a4470}
+.arch .wire::after{content:"";position:absolute;left:50%;bottom:-.2rem;width:.45rem;height:.45rem;margin-left:-.225rem;border-radius:50%;background:#6f86ff}
+.arch .wire.split::before{border-left:0;left:12.5%;right:12.5%;top:50%;bottom:auto;border-top:1px solid #3a4470}
+.arch .wire.split::after{display:none}
+.arch figcaption{margin-top:1.4rem;text-align:center;font-size:.8125rem;color:#7f8bb5}
+.explorer{margin-top:2rem}
+@media (max-width:62rem){.facts{grid-template-columns:1fr 1fr}.arch .row.four{grid-template-columns:1fr 1fr}.arch .wire.split::before{left:25%;right:25%}}
+@media (max-width:42rem){.arch .row.two{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
