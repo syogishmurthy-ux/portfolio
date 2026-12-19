@@ -9,7 +9,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Hero illustration: freeze it on a clear frame when motion is reduced
 const scene = document.getElementById('scene');
-if (reduceMotion && scene.pauseAnimations) { scene.pauseAnimations(); scene.setCurrentTime(2.6); }
+
 
 // Click-through pipeline: tabs with arrow-key support
 const tabs = [...document.querySelectorAll('.step')];
@@ -47,11 +47,11 @@ if ('IntersectionObserver' in window) {
     if (!entry.isIntersecting) return;
     links.forEach((link) => link.classList.toggle('on', link.getAttribute('href') === '#' + entry.target.id));
   }), { rootMargin: '-40% 0px -55% 0px' });
-  ['work', 'case', 'experience'].forEach((id) => spy.observe(document.getElementById(id)));
+  ['do', 'work', 'case', 'experience'].forEach((id) => spy.observe(document.getElementById(id)));
 
   // Fade items in once as they scroll into view
   if (!reduceMotion) {
-    const items = document.querySelectorAll('.card, .story > div, .jobs > li, .tools > div, .stats > div, .explorer');
+    const items = document.querySelectorAll('.card, .dobox, .story > div, .jobs > li, .tools > div, .stats > div, .explorer');
     const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add('in'); reveal.unobserve(entry.target); }
     }), { threshold: .12 });
