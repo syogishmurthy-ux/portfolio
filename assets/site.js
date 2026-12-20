@@ -40,7 +40,7 @@ if ('IntersectionObserver' in window) {
 (function () {
   const panel = document.getElementById('chat'), body = document.getElementById('chat-body');
   const floating = document.querySelector('.ask');
-  const questions = ['What did he do at Tredence?', 'What did he do before that?', 'Which tools does he use?', 'Is he open to roles?'];
+  const questions = ['What does he do at Tredence?', 'What did he do before that?', 'Which tools does he use?', 'Is he open to roles?'];
   let widget;
 
   async function load() {
