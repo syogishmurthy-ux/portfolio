@@ -24,7 +24,8 @@ TOOLS: Uses most: Python, SQL, PySpark, Databricks. Has also worked with: Spark,
 LEARNING NOW: Google Cloud (BigQuery, Dataflow, Cloud Storage). He is learning these, not experienced in them.
 
 PROJECTS:
-- RetailPulse: a learning project in progress. A retail lakehouse on Databricks using simulated data. Not finished. Code: github.com/syogishmurthy-ux/retailpulse-lakehouse
+- RetailPulse: a learning project in progress. A retail lakehouse designed for Databricks, using simulated data. Its silver and gold steps run end to end in automated checks on local Spark. It has not been deployed to Databricks yet. Code: github.com/syogishmurthy-ux/retailpulse-lakehouse
+- Sample reconciliation report on made-up data: yogishmurthy.vercel.app/report.html. It shows matching row counts hiding 190 keys with problems.
 - Jarvis: a hands-free voice assistant for his phone, built December 2025 to January 2026 with Python and the ChatGPT API.
 
 EDUCATION: B.E. in Electronics and Communication Engineering, Anna University, 2017 to 2021, first class.
@@ -39,7 +40,7 @@ export const SAVED = [
   [/tredence|current|migration|mongo|reconcil/i, 'He is one of two engineers moving product master data from a legacy MongoDB store to a new platform. He built PySpark checks on Databricks that compare 100+ attributes across about 10 million records. Validation went from days to hours.'],
   [/open to|looking|roles?\b|hire|hiring|available/i, `Yes. He is looking for data engineer roles on large-scale data platforms at product companies. Email him at ${EMAIL}.`],
   [/tool|stack|skill|spark|databricks|python|sql/i, 'He mostly uses Python, SQL, PySpark and Databricks. He has also worked with Snowflake, Azure, MongoDB and Airflow. He is learning Google Cloud now.'],
-  [/project|retailpulse|jarvis|github/i, 'Two: RetailPulse, a retail lakehouse on Databricks that is still in progress, and Jarvis, a hands-free voice assistant for his phone.'],
+  [/project|retailpulse|jarvis|github/i, 'Two: RetailPulse, a retail lakehouse learning project that is still in progress, and Jarvis, a hands-free voice assistant for his phone.'],
   [/contact|email|reach|linkedin/i, `Email ${EMAIL} or message him at linkedin.com/in/yogishmurthy.`],
 ];
 

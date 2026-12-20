@@ -144,6 +144,13 @@ dl,dd{margin:0}dt{font-weight:650}dd{color:var(--soft)}
 .chat-body{flex:1;min-height:0;display:flex;flex-direction:column}.chat-body>.note{padding:1rem}
 .chat-foot{font-size:.8125rem;line-height:1.4;color:var(--soft);padding:.6rem 1.25rem;border-top:1px solid var(--line);max-width:none}
 
+.sample{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.25rem;margin-top:2.5rem;max-width:none}.sample span{color:#3d4452}
+.report{padding-block:clamp(3rem,7vw,5.5rem) 2rem}.report h1{font-size:clamp(2.25rem,5vw,4rem)}.report h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:3rem 0 1rem}
+.report .actions{margin-top:2.5rem}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:56rem}
+table{width:100%;border-collapse:collapse;font-size:1rem}caption{text-align:left;padding:1rem 1.25rem .25rem;color:var(--soft);font-size:.9375rem}
+th,td{text-align:left;padding:.75rem 1.25rem;border-top:1px solid var(--line);vertical-align:top}thead th{border-top:0;font-size:.875rem;color:var(--soft);font-weight:600}td{font-variant-numeric:tabular-nums}td:first-child{font-weight:600}
+
 @media (max-width:62rem){
   .hero{grid-template-columns:1fr}
   .services article{grid-template-columns:3.5rem 1fr}.services ul{grid-column:2;grid-row:auto;margin-top:.75rem}
