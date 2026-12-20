@@ -50,7 +50,7 @@ if ('IntersectionObserver' in window) {
     Object.assign(widget, {
       connect: { url: '/api/chat', method: 'POST' },
       requestBodyLimits: { maxMessages: 8 },
-      history: [{ role: 'ai', text: "Hi. I'm an AI assistant that answers questions about Yogish's work. Pick one or type your own." },
+      history: [{ role: 'ai', text: "Hi, I'm Tally, an AI assistant. I answer questions about Yogish's work. Pick one or type your own." },
         { role: 'ai', html: questions.map((q) => `<button class="deep-chat-button deep-chat-suggestion-button ask-chip">${q}</button>`).join('') }],
       htmlClassUtilities: { 'ask-chip': { styles: { default: { display: 'block', margin: '0 0 .4rem', padding: '.65rem .9rem', font: '600 .9375rem/1.3 Archivo,sans-serif', color: '#1a1f2b', background: '#e1def5', border: '0', borderRadius: '.5rem', textAlign: 'left', cursor: 'pointer' }, hover: { background: '#d3cff0' } } } },
       messageStyles: { default: { shared: { bubble }, user: { bubble: { background: '#2447d6', color: '#fff' } }, ai: { bubble: { background: '#f1eee4', color: '#1a1f2b' } } },
