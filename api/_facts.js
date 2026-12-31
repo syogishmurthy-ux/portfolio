@@ -16,6 +16,7 @@ CURRENT WORK (Tredence, supply chain client):
 - Requirement documents and stakeholder sign-off came before the build.
 
 EARLIER WORK (YDI, client projects):
+- Titles: Python developer, then data engineer, then senior data engineer from December 2024.
 - 2024 to January 2026, healthcare client: layered SQL across 20+ Snowflake tables on Azure, with masking and role-based access for sensitive fields.
 - 2023 to 2024, telecom client: Spark pipelines bringing about 5 million billing records a day from 5 source systems into Azure. Airflow kept about 99% of daily runs on time.
 - 2021 to April 2023, energy client: Python REST APIs serving logistics data to 3 to 4 teams, and Pandas automation that saved about a day of manual work every week.
