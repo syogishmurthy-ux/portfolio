@@ -5,7 +5,7 @@ export const EMAIL = 'syogishmurthy@gmail.com';
 export const FACTS = `
 ROLE: Data engineer at Tredence (job title: Associate Manager) since February 2026. Based in Bengaluru, India.
 EXPERIENCE: Working since January 2021. Two employers: YDI (January 2021 to January 2026), then Tredence.
-LOOKING FOR: Data engineer roles on large-scale data platforms at product companies.
+JOB SEARCH: Not discussed here. For any question about openness to roles, use the fallback reply.
 
 CURRENT WORK (Tredence, supply chain client):
 - Moving product master data from a legacy MongoDB store to a new data platform, as one of two engineers.
@@ -16,9 +16,9 @@ CURRENT WORK (Tredence, supply chain client):
 - Requirement documents and stakeholder sign-off came before the build.
 
 EARLIER WORK (YDI, client projects):
-- 2024 to January 2026, healthcare client: layered SQL in Snowflake on Azure, with masking and role-based access for sensitive fields.
-- 2023 to 2024, telecom client: Spark pipelines bringing billing data into Azure, scheduled with Airflow.
-- 2021 to April 2023, energy client: Python APIs and Pandas automation for logistics data.
+- 2024 to January 2026, healthcare client: layered SQL across 20+ Snowflake tables on Azure, with masking and role-based access for sensitive fields.
+- 2023 to 2024, telecom client: Spark pipelines bringing about 5 million billing records a day from 5 source systems into Azure. Airflow kept about 99% of daily runs on time.
+- 2021 to April 2023, energy client: Python REST APIs serving logistics data to 3 to 4 teams, and Pandas automation that saved about a day of manual work every week.
 
 TOOLS: Uses most: Python, SQL, PySpark, Databricks. Has also worked with: Spark, Pandas, Snowflake, Azure, MongoDB, Airflow, REST APIs.
 LEARNING NOW: Google Cloud (BigQuery, Dataflow, Cloud Storage). He is learning these, not experienced in them.
@@ -38,7 +38,7 @@ export const FALLBACK = `I don't have that in my notes. Yogish can answer it him
 export const SAVED = [
   [/earlier|before tredence|ydi|previous/i, 'Before Tredence he spent five years at YDI on client projects: Python APIs for an energy client, Spark and Airflow for telecom billing data, then Snowflake SQL for a healthcare client.'],
   [/tredence|current|migration|mongo|reconcil/i, 'He is one of two engineers moving product master data from a legacy MongoDB store to a new platform. He built PySpark checks on Databricks that compare 100+ attributes across about 10 million records. Validation went from days to hours.'],
-  [/open to|looking|roles?\b|hire|hiring|available/i, `Yes. He is looking for data engineer roles on large-scale data platforms at product companies. Email him at ${EMAIL}.`],
+  [/open to|looking|roles?\b|hire|hiring|available/i, `That is one for Yogish directly: ${EMAIL}.`],
   [/tool|stack|skill|spark|databricks|python|sql/i, 'He mostly uses Python, SQL, PySpark and Databricks. He has also worked with Snowflake, Azure, MongoDB and Airflow. He is learning Google Cloud now.'],
   [/project|retailpulse|jarvis|github/i, 'Two: RetailPulse, a retail lakehouse learning project that is still in progress, and Jarvis, a hands-free voice assistant for his phone.'],
   [/contact|email|reach|linkedin/i, `Email ${EMAIL} or message him at linkedin.com/in/yogishmurthy.`],
